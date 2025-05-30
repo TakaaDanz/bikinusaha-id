@@ -1,0 +1,25 @@
+# BEGIN Force to HTTPS 
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+# END Force to HTTPS
+
+<IfModule mod_rewrite.c>
+    Options +FollowSymLinks
+    RewriteEngine On
+
+    # Arahkan ke folder public jika bukan file atau folder yang ada
+    RewriteCond %{REQUEST_URI} !^/public/ 
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^(.*)$ /public/$1 [L]
+
+    # Jika permintaan adalah build assets, langsung ambil dari /public/build
+    RewriteCond %{REQUEST_URI} ^/build/(.*)$
+    RewriteRule ^build/(.*)$ public/build/$1 [L]
+
+    # Pastikan index.php diproses
+    RewriteRule ^(/)?$ public/index.php [L] 
+</IfModule>
