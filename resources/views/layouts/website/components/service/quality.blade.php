@@ -1,7 +1,7 @@
 <section class="quality" id="quality">
     <div class="mt-30 text-center">
         <p class="text-[26px] font-light mb-0">Kualitas Dari</p>
-        <h2 class="text-[56px] font-bold text-[#193976]">Kampung Kreasi</h2>
+        <h2 class="text-[56px] font-bold text-[#FFFFFF]">Kampung Kreasi</h2>
 
         <div class="flex justify-center items-center gap-10 mt-10">
             <!-- Card 1 -->
@@ -20,10 +20,10 @@
             <!-- Card 2 -->
             <div class="flex flex-col items-center text-center w-[300px]">
                 <div
-                    class="bg-[#193976] text-white w-[76px] h-[76px] rounded-full flex items-center justify-center text-xl font-bold shadow-lg">
+                    class="bg-[#FFFFFF] text-white w-[76px] h-[76px] rounded-full flex items-center justify-center text-xl font-bold shadow-lg">
                     <img src="{{ asset('assets/website/img/icon/icon-quality-two.png') }}" alt="icon-quality-two.png">
                 </div>
-                <p class="font-bold mt-3 text-[20px] text-[#193976]">Best Price & Hight Quality</p>
+                <p class="font-bold mt-3 text-[20px] text-[#FFFFFF]">Best Price & Hight Quality</p>
                 <p class="italic text-gray-600 text-[16px]">Harga terjangkau dan kualitas yang terjamin untuk rumah anda
                 </p>
             </div>

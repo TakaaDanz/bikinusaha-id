@@ -28,6 +28,8 @@ Route::prefix('dashboard')->name('dashboard.')->controller(AuthController::class
 
 Route::prefix('dashboard')->name('dashboard.')->controller(AdminController::class)->group(function () {
     Route::middleware(['auth'])->group(function () {
+        Route::get('/', 'dashboard')->name('index');
+
         // Role
         Route::prefix('roles')->controller(RoleController::class)->group(function () {
             Route::get('/', 'index')->name('roles.index');

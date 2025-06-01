@@ -2,9 +2,9 @@
     <nav class="sticky lg:top-10 lg:mx-20 rounded-lg p-2 lg:p-4 flex justify-between items-center z-40">
         <div class="text-xl font-bold">
             <a href="{{ route('landings.index') }}">
-                <img src="{{ asset('assets/website/img/logo/logo-light.png') }}" class="w-24 lg:block hidden mx-2 lg:mx-5"
+                <img src="{{ asset('assets/website/img/logo/logo.png') }}" class="w-24 lg:block hidden mx-2 lg:mx-5"
                     alt="light-logo.png">
-                <img src="{{ asset('assets/website/img/logo/logo-dark.png') }}" class="w-14 lg:hidden mx-2 lg:mx-5"
+                <img src="{{ asset('assets/website/img/logo/logo.png') }}" class="w-14 lg:hidden mx-2 lg:mx-5"
                     alt="dark-logo.png">
             </a>
         </div>

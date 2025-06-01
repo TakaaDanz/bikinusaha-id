@@ -5,7 +5,7 @@
 
         <div class="flex flex-col justify-center w-full md:w-auto">
             <p class="text-[#858585] text-[14px] sm:text-[16px] md:text-[20px] font-light mb-1">Kunjungi Toko Kami</p>
-            <h2 class="text-[24px] sm:text-[32px] md:text-[40px] font-bold text-[#193976] mb-3">Lokasi Maps</h2>
+            <h2 class="text-[24px] sm:text-[32px] md:text-[40px] font-bold text-[#FFFFFF] mb-3">Lokasi Maps</h2>
             <div class="w-full py-3 border-t-2 border-[#BEBEBE] border-dashed"></div>
 
             <div class="flex flex-col justify-center mb-3">
@@ -40,7 +40,7 @@
                 </div>
             </div>
             <div class="w-full py-3 border-t-2 border-[#BEBEBE] border-dashed"></div>
-            <h2 class="text-[24px] sm:text-[32px] md:text-[40px] font-bold text-[#193976] mb-3">Social Media Kami</h2>
+            <h2 class="text-[24px] sm:text-[32px] md:text-[40px] font-bold text-[#FFFFFF] mb-3">Social Media Kami</h2>
             <div class="flex flex-nowrap justify-start gap-4 sm:gap-5 mb-3">
                 <div
                     class="text-black text-[12px] sm:text-[14px] md:text-[16px] font-normal flex justify-start gap-4 items-center mb-5">

@@ -1,7 +1,7 @@
 <section class="start-product mt-10" id="start-product">
     <div class="mb-5">
         <div class="grid grid-cols-1 lg:mx-[90px] mx-4">
-            <h class="font-bold text-[24px] sm:text-[28px] md:text-[32px] lg:text-[40px] text-[#193976]">Rekomendasi Produk</h>
+            <h class="font-bold text-[24px] sm:text-[28px] md:text-[32px] lg:text-[40px] text-[#FFFFFF]">Rekomendasi Produk</h>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 lg:mx-[90px] mx-4"
             id="wuwung-products">
@@ -45,7 +45,7 @@
                         </div>
                         <a class="cursor-pointer" href="{{ route('product.detail.index', $product->id) }}">
                             <button
-                                class="btn bg-[#193976] w-full p-3 sm:p-4 text-white rounded-[10px] text-[12px] sm:text-[14px] font-bold shadow-lg cursor-pointer"
+                                class="btn bg-[#FFFFFF] w-full p-3 sm:p-4 text-white rounded-[10px] text-[12px] sm:text-[14px] font-bold shadow-lg cursor-pointer"
                                 type="button">Lihat Detail</button>
                         </a>
                     </div>
@@ -96,7 +96,7 @@
                         </div>
                         <a class="cursor-pointer" href="{{ route('product.detail.index', $product->id) }}">
                             <button
-                                class="btn bg-[#193976] w-full p-3 sm:p-4 text-white rounded-[10px] text-[12px] sm:text-[14px] font-bold shadow-lg cursor-pointer"
+                                class="btn bg-[#FFFFFF] w-full p-3 sm:p-4 text-white rounded-[10px] text-[12px] sm:text-[14px] font-bold shadow-lg cursor-pointer"
                                 type="button">Lihat Detail</button>
                         </a>
                     </div>
@@ -147,7 +147,7 @@
                         </div>
                         <a class="cursor-pointer" href="{{ route('product.detail.index', $product->id) }}">
                             <button
-                                class="btn bg-[#193976] w-full p-3 sm:p-4 text-white rounded-[10px] text-[12px] sm:text-[14px] font-bold shadow-lg cursor-pointer"
+                                class="btn bg-[#FFFFFF] w-full p-3 sm:p-4 text-white rounded-[10px] text-[12px] sm:text-[14px] font-bold shadow-lg cursor-pointer"
                                 type="button">Lihat Detail</button>
                         </a>
                     </div>

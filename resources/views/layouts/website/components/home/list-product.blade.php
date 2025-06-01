@@ -41,7 +41,7 @@
                     <a href="{{ route('product.detail.index', isset($product->id) ? $product->id : '-') }}"
                         class="cursor-pointer mt-3">
                         <button
-                            class="btn bg-[#193976] w-full p-3 sm:p-4 text-white rounded-[11px] text-[12px] sm:text-[14px] font-bold shadow-lg cursor-pointer mt-3"
+                            class="btn bg-[#FFFFFF] w-full p-3 sm:p-4 text-white rounded-[11px] text-[12px] sm:text-[14px] font-bold shadow-lg cursor-pointer mt-3"
                             type="button">
                             Lihat Detail
                         </button>
@@ -93,7 +93,7 @@
                     <a href="{{ route('product.detail.index', isset($product->id) ? $product->id : '-') }}"
                         class="cursor-pointer mt-3">
                         <button
-                            class="btn bg-[#193976] w-full p-3 sm:p-4 text-white rounded-[11px] text-[12px] sm:text-[14px] font-bold shadow-lg cursor-pointer mt-3"
+                            class="btn bg-[#FFFFFF] w-full p-3 sm:p-4 text-white rounded-[11px] text-[12px] sm:text-[14px] font-bold shadow-lg cursor-pointer mt-3"
                             type="button">
                             Lihat Detail
                         </button>
@@ -145,7 +145,7 @@
                     <a href="{{ route('product.detail.index', isset($product->id) ? $product->id : '-') }}"
                         class="cursor-pointer mt-3">
                         <button
-                            class="btn bg-[#193976] w-full p-3 sm:p-4 text-white rounded-[11px] text-[12px] sm:text-[14px] font-bold shadow-lg cursor-pointer mt-3"
+                            class="btn bg-[#FFFFFF] w-full p-3 sm:p-4 text-white rounded-[11px] text-[12px] sm:text-[14px] font-bold shadow-lg cursor-pointer mt-3"
                             type="button">
                             Lihat Detail
                         </button>

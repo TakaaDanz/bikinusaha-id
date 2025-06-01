@@ -16,4 +16,6 @@ use Illuminate\Http\Request;
 |
 */
 
-Route::view('/', 'layouts.auth.app');
+Route::prefix('/')->controller(LandingPageController::class)->group(function () {
+    Route::get('/', 'index');
+});

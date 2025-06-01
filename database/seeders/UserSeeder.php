@@ -25,19 +25,20 @@ class UserSeeder extends Seeder
 
         $users = [
             [
-                'name' => 'Kampung Kreasi',
-                'email' => 'super.admin@kampungkreasi.id',
-                'phone' => '089516116282',
+                'type' => 'admin',
+                'name' => 'Admin Bikin Usaha',
+                'email' => 'admin@bikinusaha.id',
+                'phone' => '088219612668',
                 'password' => Hash::make('admin123'),
                 'role' => 'super_admin',
             ],
-            [
-                'name' => 'Kampung Kreasi',
-                'email' => 'admin@kampungkreasi.id',
-                'phone' => '089516116283',
-                'password' => Hash::make('admin123'),
-                'role' => 'admin',
-            ],
+            // [
+            //     'name' => 'Kampung Kreasi',
+            //     'email' => 'admin@kampungkreasi.id',
+            //     'phone' => '089516116283',
+            //     'password' => Hash::make('admin123'),
+            //     'role' => 'admin',
+            // ],
             // [
             //     'name' => 'Employee Piper',
             //     'email' => 'employee@piper.com',
@@ -50,6 +51,7 @@ class UserSeeder extends Seeder
         foreach ($users as $user) {
             if (!User::where('email', $user['email'])->exists()) {
                 User::create([
+                    'type' => $user['type'],
                     'name' => $user['name'],
                     'email' => $user['email'],
                     'phone' => $user['phone'],

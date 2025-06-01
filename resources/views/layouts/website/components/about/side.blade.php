@@ -5,7 +5,7 @@
             <p class="text-[#858585] text-[16px] sm:text-[18px] md:text-[20px] font-light mb-1">
                 Kenapa Harus Kami?
             </p>
-            <h2 class="text-[28px] sm:text-[32px] md:text-[36px] lg:text-[40px] font-bold text-[#193976] mb-3">
+            <h2 class="text-[28px] sm:text-[32px] md:text-[36px] lg:text-[40px] font-bold text-[#FFFFFF] mb-3">
                 {{ isset($setting_content->title_about)
                     ? $setting_content->title_about
                     : 'Kualitas Dan Harga Dari karya kami akan menjamin semuanya

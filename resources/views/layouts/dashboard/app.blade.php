@@ -22,12 +22,12 @@
 			<!--begin::Page-->
 			<div class="page d-flex flex-row flex-column-fluid">
 				<!--begin::Aside-->
-				<div id="kt_aside" class="aside aside-dark aside-hoverable" data-kt-drawer="true" data-kt-drawer-name="aside" data-kt-drawer-activate="{default: true, lg: false}" data-kt-drawer-overlay="true" data-kt-drawer-width="{default:'200px', '300px': '250px'}" data-kt-drawer-direction="start" data-kt-drawer-toggle="#kt_aside_mobile_toggle">
+				<div id="kt_aside" class="aside aside-dark aside-hoverable" data-kt-drawer="true" data-kt-drawer-name="aside" data-kt-drawer-activate="{default: true, lg: false}" data-kt-drawer-overlay="true" data-kt-drawer-width="{default:'200px', '300px': '250px'}" data-kt-drawer-direction="start" data-kt-drawer-toggle="#kt_aside_mobile_toggle" style="background-color: white">
 					<!--begin::Brand-->
-					<div class="aside-logo flex-column-auto" id="kt_aside_logo">
+					<div class="aside-logo flex-column-auto" id="kt_aside_logo" style="background-color: white">
 						<!--begin::Logo-->
 						<a href="{{ route('dashboard.index') }}">
-							<img alt="Logo" src="{{asset('template/base-admin/dist/assets/media/logos/kampung-kreasi/light-logo.png')}}" class="w-50 logo" />
+							<img alt="Logo" src="{{asset('template/base-admin/dist/assets/media/logos/kampung-kreasi/logo.png')}}" class="w-50 logo" />
 						</a>
 						<!--end::Logo-->
 						<!--begin::Aside toggler-->
@@ -66,7 +66,7 @@
 					<!--begin::Header-->
 					<div id="kt_header" style="" class="header align-items-stretch">
 						<!--begin::Container-->
-						<div class="container-fluid d-flex align-items-stretch justify-content-between">
+						<div class="container-fluid d-flex align-items-stretch justify-content-between" style="background-color: #FFD85C">
 							<!--begin::Aside mobile toggle-->
 							<div class="d-flex align-items-center d-lg-none ms-n2 me-2" title="Show aside menu">
 								<div class="btn btn-icon btn-active-light-primary w-30px h-30px w-md-40px h-md-40px" id="kt_aside_mobile_toggle">

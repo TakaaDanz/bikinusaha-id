@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->uuid('role_id')->nullable();
-            
+            $table->string('type')->nullable();
             $table->string('name');
             $table->string('phone')->unique();
             $table->string('email')->unique();

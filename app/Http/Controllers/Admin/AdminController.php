@@ -48,6 +48,11 @@ class AdminController extends Controller
     /**
      * Display a listing of the resource.
      */
+    public function dashboard()
+    {
+        return view('dashboard.index');
+    }
+
     public function index(UsersDataTable $dataTable)
     {
         return $dataTable->with(['role' => 'super_admin'])->render($this->view . 'index');

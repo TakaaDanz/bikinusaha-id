@@ -2,10 +2,10 @@
     <div class="flex justify-between items-center mt-30 mx-[90px]">
         <div class="">
             <p class="text-[#858585] text-[20px]">Testimonial Kami</p>
-            <h2 class="text-[56px] font-bold text-[#193976]">Dari Customer Kami</h2>
+            <h2 class="text-[56px] font-bold text-[#FFFFFF]">Dari Customer Kami</h2>
         </div>
         <div class="flex justify-center gap-3 items-center">
-            <button type="button" class="bg-[#193976] text-white font-bold px-4 py-4 rounded-[10px] w-full flex gap-3">
+            <button type="button" class="bg-[#FFFFFF] text-white font-bold px-4 py-4 rounded-[10px] w-full flex gap-3">
 
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path

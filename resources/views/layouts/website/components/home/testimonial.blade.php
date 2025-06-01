@@ -2,12 +2,12 @@
     <div class="flex flex-col md:flex-row justify-between items-center mt-10 md:mt-30 mx-4 md:mx-[90px]">
         <div class="text-center md:text-left mb-6 md:mb-0">
             <p class="text-[#858585] text-[16px] md:text-[20px]">Testimonial Kami</p>
-            <h2 class="text-[32px] md:text-[56px] font-bold text-[#193976]">Dari Customer Kami</h2>
+            <h2 class="text-[32px] md:text-[56px] font-bold text-[#FFFFFF]">Dari Customer Kami</h2>
         </div>
 
         <div class="flex justify-center gap-3 items-center">
             <button type="button"
-                class="bg-[#193976] text-white font-bold px-4 py-2 md:px-4 md:py-4 rounded-[10px] w-full md:w-auto flex gap-3 items-center cursor-pointer"
+                class="bg-[#FFFFFF] text-white font-bold px-4 py-2 md:px-4 md:py-4 rounded-[10px] w-full md:w-auto flex gap-3 items-center cursor-pointer"
                 id="modalOpen">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
                     xmlns="http://www.w3.org/2000/svg">
@@ -235,7 +235,7 @@
                     </div>
                     <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6">
                         <button type="button"
-                            class="inline-flex submit-button-testimonial cursor-pointer w-full justify-center rounded-md bg-[#193976] px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-[#193976] sm:ml-3 sm:w-auto">Tambahkan</button>
+                            class="inline-flex submit-button-testimonial cursor-pointer w-full justify-center rounded-md bg-[#FFFFFF] px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-[#FFFFFF] sm:ml-3 sm:w-auto">Tambahkan</button>
                         <button type="button" id="modalClose"
                             class="mt-3 inline-flex cursor-pointer w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 shadow-xs ring-gray-300 ring-inset hover:bg-gray-50 sm:mt-0 sm:w-auto">Batalkan</button>
                     </div>

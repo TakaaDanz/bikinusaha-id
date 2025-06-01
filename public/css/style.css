@@ -1,0 +1,896 @@
+        body {
+          font-family: "Segoe UI", sans-serif;
+        }
+
+        .hero-section {
+          height: 684px;
+          background: #ffd85c;
+          position: relative;
+          padding-top: 100px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+        }
+
+        .hero-section1 {
+          height: 450px;
+          background: #ffd85c;
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+        }
+
+        .btn-custom {
+          background-color: #000;
+          color: #fff;
+          border-radius: 8px;
+          padding: 0.5rem 1.5rem;
+        }
+        .partner-logo img {
+          max-height: 40px;
+          margin: 0.5rem;
+        }
+        .produk-card img {
+          max-height: 150px;
+          object-fit: contain;
+        }
+        .testimonial-video {
+          max-width: 100%;
+          border-radius: 10px;
+        }
+        footer {
+          background-color: #000;
+          color: white;
+          padding: 2rem;
+        }
+
+        .navbar {
+          background-color: transparent;
+          transition: background 0.3s ease-in-out;
+        }
+
+        .navbar.scrolled {
+          background: white;
+          box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1); /* Tambahkan efek bayangan */
+        }
+
+        .nav-item {
+          margin-right: 10px; /* Menambahkan jarak antar elemen li */
+        }
+
+        .nav-link {
+          position: relative;
+          text-decoration: none;
+          font-weight: 600;
+          color: #81858d;
+          letter-spacing: 0.5px;
+          padding: 0 10px;
+        }
+
+        .nav-link:after {
+          content: "";
+          position: absolute;
+          background-color: #7e8688;
+          height: 2px;
+          width: 0;
+          left: 0;
+          bottom: -6px;
+          transition: 0.3s;
+          border-radius: 100px;
+        }
+
+        .nav-link:hover {
+          color: #7b8481;
+        }
+
+        .nav-link:hover:after {
+          width: 100%;
+        }
+
+        .btn-signup {
+          background-color: #38d39f;
+          color: white;
+          font-weight: 600;
+          border: none;
+          padding: 8px 20px;
+          border-radius: 5px;
+        }
+
+        .btn-signup:hover {
+          background-color: #32c18e;
+        }
+
+        .hero-text {
+          margin-bottom: 100px;
+          margin-left: 60px;
+          max-width: 600px;
+        }
+
+        .hero-text1 {
+          height: 285px;
+          margin-left: 60px;
+          max-width: 600px;
+        }
+
+        .hero-text1 h4 {
+          color: #fff;
+          font-size: 40px;
+          font-weight: 800;
+        }
+
+        .hero-text1 p {
+          color: #fff;
+          margin-top: 20px;
+          font-size: 20px;
+          font-weight: 400;
+        }
+
+        .hero-text h1 {
+          font-size: 3rem;
+          font-weight: 600;
+          margin-bottom: 20px;
+        }
+
+        .hero-text p {
+          font-size: 1.2rem;
+          font-weight: 300;
+          color: #555;
+          margin-bottom: 20px;
+        }
+
+        .search-bar {
+          display: flex;
+          align-items: center;
+          border: 1px solid #00bcd4;
+          border-radius: 50px;
+          overflow: hidden;
+          padding: 5px;
+        }
+
+        .search-bar input {
+          border: none;
+          outline: none;
+          flex: 1;
+          padding: 10px;
+        }
+
+        .navbar-nav {
+          text-align: center;
+          align-items: center;
+          justify-content: center;
+          display: flex;
+        }
+
+        .nav-brand {
+          margin: 0%;
+          padding: 0%;
+        }
+
+        .custom-link {
+          color: #666;
+          font-weight: 500;
+          position: relative;
+          transition: all 0.3s ease-in-out;
+        }
+
+        .custom-link::after {
+          content: "";
+          position: absolute;
+          width: 0%;
+          height: 2px;
+          left: 0;
+          bottom: -4px;
+          background-color: #444;
+          transition: width 0.3s ease-in-out;
+        }
+
+        .custom-link:hover {
+          color: #444;
+        }
+
+        .custom-link:hover::after {
+          width: 100%;
+        }
+
+        .btn-login {
+          background-color: #000;
+          color: #fff;
+          padding: 8px 18px;
+          border-radius: 12px;
+          font-weight: 600;
+          text-decoration: none;
+          transition: background 0.3s ease;
+        }
+
+        .btn-login:hover {
+          background-color: #222;
+        }
+
+        .bg-product {
+          position: absolute;
+          width: 607px;
+          height: 550px;
+          left: 0;
+        }
+
+        .bg-agent {
+          position: absolute;
+          width: 459px;
+          height: 405px;
+          left: 0;
+        }
+
+        .right-collection-product {
+          background: #fff;
+          padding: 10px;
+          height: 750px;
+          width: 633px;
+          top: 0;
+          right: 0;
+          border-radius: 10% 0 0 10%; /* Hanya sisi kanan */
+          position: absolute;
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+          padding: 100px;
+        }
+        .img-product {
+          text-align: center;
+          position: relative; /* Tambahkan ini untuk membuat blur-container terhubung dengan img-product */
+          z-index: 1;
+        }
+
+        .blur-container {
+          position: absolute; /* Tambahkan ini agar posisinya berada di atas gambar */
+          bottom: -20px; /* Sesuaikan jarak vertikalnya, atau gunakan top untuk mengatur posisi dari atas */
+          left: 50%; /* Agar blur-container di tengah secara horizontal */
+          transform: translateX(-50%); /* Pusatkan blur-container */
+          width: 446px; /* Sesuaikan ukuran blur-container */
+          height: 118px; /* Sesuaikan tinggi blur-container */
+          background: #ffffff66; /* Warna latar transparan */
+          backdrop-filter: blur(10px);
+          border-radius: 20px;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+          display: flex;
+          z-index: 2;
+        }
+
+        .data-product {
+          padding: 25px;
+          margin-left: 20px;
+        }
+
+        .price {
+          display: flex;
+        }
+        .text3 {
+          font-size: 18px;
+          font-family: "Montserrat", sans-serif;
+          margin-top: 5px;
+        }
+
+        .text1 {
+          text-align: start;
+          font-family: "Montserrat", sans-serif;
+          font-size: 20px;
+          font-weight: 700;
+          margin: 0%;
+        }
+
+        .text2 {
+          text-align: start;
+          font-family: "Montserrat", sans-serif;
+          font-size: 25px;
+          margin: 0%;
+        }
+
+        .logo-product {
+          padding: 10px;
+          position: absolute; /* Mengatur posisi absolut */
+          top: 0; /* Posisi di bagian atas (opsional, sesuaikan jika ingin vertikal) */
+          right: 0; /* Mengatur posisi di sisi kanan */
+          z-index: 10; /* Pastikan logo tetap di atas elemen lain */
+        }
+
+        .text {
+          margin-bottom: 20px;
+          font-size: 50px;
+          font-weight: 800;
+          color: #fff;
+        }
+        .text4 {
+          font-weight: 600;
+          color: #fff;
+          font-size: 30px;
+        }
+
+        .button {
+          padding: 15px;
+          width: 221px;
+          border-radius: 15px;
+          height: 70px;
+          background-color: #000;
+        }
+
+        .button1 {
+          padding: 15px;
+          width: 395px;
+          border-radius: 15px;
+          height: 70px;
+          background-color: #000;
+        }
+
+        .text5 {
+          font-weight: bold;
+          font-family: "Montserrat", sans-serif;
+          font-size: 20px;
+          text-decoration: none;
+          color: #fff;
+          padding: 10px;
+        }
+
+        .business {
+          display: flex;
+          margin-top: 72px;
+        }
+
+        .business1 {
+          display: flex;
+          margin-top: 36px;
+        }
+
+        .img-qty {
+          margin-left: 40px;
+          display: flex;
+          flex-direction: column; /* Susun elemen di dalam container secara vertikal */
+
+          text-align: center; /* Pusatkan teks */
+        }
+
+        .quantity {
+          display: flex; /* Susun elemen gambar dan teks secara horizontal */
+          align-items: center; /* Sejajarkan gambar dan teks secara vertikal */
+        }
+
+        .quantity img {
+          margin-right: 10px;
+          width: 40px; /* Tambahkan jarak antara gambar dan teks */
+        }
+
+        .img-qty span {
+          color: #fff;
+          font-family: "Montserrat", sans-serif;
+          font-size: 30px;
+          font-weight: 700;
+        }
+
+        .img-qty p {
+          color: #fff;
+          font-size: 20px;
+          font-weight: 500;
+          font-family: "Montserrat", sans-serif;
+        }
+
+        .province-container {
+          display: flex;
+          gap: 50px;
+        }
+
+        .province-card {
+          background-color: #000;
+          color: #fff;
+          display: flex;
+          align-items: center;
+          padding: 35px;
+          border-radius: 15px;
+          width: 259px;
+          height: 100px;
+          box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .province-logo {
+          width: 56px;
+          height: 65px;
+        }
+
+        .province-logo1 {
+          width: 43px;
+          height: 62px;
+        }
+
+        .province-title {
+          font-size: 16px;
+          margin: 0;
+          margin-left: 26px;
+          font-weight: 400;
+          font-family: "Montserrat", sans-serif;
+        }
+
+        .province-name {
+          display: flex;
+          font-size: 16px;
+          font-weight: bold;
+          margin: 0;
+          font-weight: 700;
+          margin-left: 26px;
+          font-family: "Montserrat", sans-serif;
+          white-space: nowrap; /* Menjaga teks tetap dalam satu baris */
+        }
+
+        .title {
+          color: #000;
+          font-weight: 800;
+          padding: 10px;
+          margin-bottom: 45px;
+        }
+
+        .title1 {
+          color: #000;
+          font-weight: 800;
+          padding: 10px;
+          margin-bottom: 36px;
+          margin-left: 162px;
+        }
+
+          .title2 {
+            font-family: "Montserrat Alternates", sans-serif;
+          color: #000;
+          font-weight: 800;
+          padding: 10px;
+        }
+
+        .province {
+          margin-left: 50px;
+        }
+
+        .join {
+          padding: 10px;
+        }
+
+        .card {
+          height: 310px;
+          width: 285px;
+          background-color: white;
+          border-radius: 15px;
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+          overflow: hidden;
+          transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+          transform: translateY(-10px);
+        }
+
+        .card-img {
+          padding: 5px;
+          width: 100%;
+          height: 200px;
+          border-radius: 18px;
+          object-fit: cover;
+        }
+
+        .star {
+          width: 16px;
+          height: 16px;
+        }
+
+        .card .content {
+          padding: 15px;
+          width: 121px;
+          height: 72px;
+        }
+
+        .card .badge {
+          gap: 5px;
+          width: 107px;
+          height: 30px;
+          position: absolute;
+          top: 15px; /* Jarak dari atas */
+          left: 20px; /* Jarak dari kiri */
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background-color: #fff;
+          color: #000;
+          font-size: 12px;
+          font-weight: 400;
+          font-family: "Montserrat", sans-serif;
+          padding: 5px 10px;
+          border-radius: 20px;
+        }
+
+        .card p {
+          font-size: 14px;
+          font-weight: 400;
+          color: #000;
+          margin-bottom: 0; /* Mengubah dari 15px ke 0 */
+        }
+
+        .card .price {
+          font-size: 16px;
+          font-weight: bold;
+          color: #00b21d;
+        }
+
+        /* Styles untuk Swiper */
+        .swiper {
+          width: 100%;
+          padding: 20px 0;
+        }
+
+        .swiper-slide {
+          width: auto;
+          padding: 0 10px;
+        }
+
+        .swiper-button-next,
+        .swiper-button-prev {
+          color: #000;
+          background: rgba(255, 255, 255, 0.8);
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .swiper-button-next::after,
+        .swiper-button-prev::after {
+          font-size: 20px;
+          font-weight: bold;
+        }
+
+        .swiper-pagination-bullet-active {
+          background: #000;
+        }
+
+        .store {
+          width: 121px;
+          height: 72px;
+        }
+
+        .store-icon img {
+          width: 21px;
+          height: 21px;
+        }
+
+        .store-icon {
+          width: 196px;
+          height: 21px;
+          gap: 10px;
+          display: flex;
+          margin-bottom: 9px;
+        }
+
+        .store-icon h3 {
+          font-size: 15px;
+          font-weight: 700;
+          margin-bottom: 5px;
+        }
+
+        .products-container {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 50px;
+          max-width: 1200px;
+
+          margin: 0 auto;
+          padding: 20px;
+        }
+
+        .product-card {
+          width: 259px;
+          height: 400px;
+          border: 2px solid #e9e9e9;
+          border-radius: 12px;
+          overflow: hidden;
+          transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+          transform: translateY(-5px);
+        }
+
+        .product-image {
+          background-color: transparent;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-top: 23px;
+        }
+
+        .product-image img {
+          max-height: 100%;
+          max-width: 100%;
+          object-fit: contain;
+        }
+
+        .product-body {
+          padding-left: 29.27px;
+          padding-top: 24px;
+          padding-right: 29.27px;
+        }
+
+        .product-title {
+          font-size: 16px;
+          font-weight: 600;
+          margin-bottom: 5px;
+          color: #333;
+        }
+
+        .product-subtitle {
+          font-size: 14px;
+          color: #666;
+          margin-bottom: 8px;
+        }
+
+        .price-product {
+          display: flex;
+          width: 199px;
+          height: 38px;
+          gap: 28px;
+          margin-bottom: 20px;
+        }
+
+        .product-price-label {
+          font-size: 12px;
+          color: #000;
+          font-family: "Montserrat", sans-serif;
+          font-weight: 400;
+          margin-bottom: 0%;
+        }
+
+        .product-price {
+          font-size: 14px;
+          font-weight: 700;
+          font-family: "Montserrat Alternates", sans-serif;
+          color: #000;
+          margin-bottom: 10px;
+        }
+
+        @media (max-width: 900px) {
+          .products-container {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+
+        @media (max-width: 500px) {
+          .products-container {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        .product-desc {
+          font-size: 14px;
+          font-family: "Montserrat", sans-serif;
+          font-weight: 800;
+          color: #000;
+          margin-bottom: 20px;
+        }
+
+        .label {
+          background-color: #ffd85c;
+          border-radius: 6px;
+          width: 91px;
+          height: 35px;
+        }
+
+        .stock {
+          font-size: 12px;
+          font-weight: 700;
+          margin: 9px;
+          text-align: center;
+          font-family: "Montserrat", sans-serif;
+        }
+
+        .product-seller p {
+          font-size: 12px;
+          font-weight: 500;
+          color: #000;
+          margin-bottom: 0%;
+          font-family: "Montserrat", sans-serif;
+        }
+
+        .product-seller {
+          width: 199px;
+          height: 40px;
+          background-color: #f4f4f4;
+          border-radius: 6px;
+          display: flex;
+          padding: 12px;
+          gap: 6px;
+
+          text-align: center;
+        }
+
+        .form-input{
+          border: none;
+        }
+
+
+        .data{
+          width: 336px;
+          height: 50px;
+          border: 2px solid #D1D1D1;
+          border-radius: 8px;
+          padding: 10px;
+        display: flex;
+        justify-content: space-between;
+        
+        }
+
+        .subjudul{
+          justify-content: space-between;
+          display: flex;
+          margin-top: 89px;
+          margin-left: 90px;
+          margin-bottom: 20px;
+        }
+
+        .search{
+          display: flex;
+          gap: 16px;
+          
+        }
+
+        .search img{
+          width: 20px;
+          height: 20px;
+        margin-top: 3px;
+        }
+        
+
+        .form-input{
+          background: transparent;
+          font-size: 16px;
+            font-family: "Montserrat", sans-serif;
+            font-weight: 400;
+            border: none;
+        }
+
+        .form-input::placeholder {
+    color: black;
+    
+  }
+
+  .filter-btn{
+    width: 50px;
+    height: 50px;
+    border: 2px solid #D1D1D1;
+    border-radius: 8px;
+    background-color: transparent;
+  }
+
+  .filter-btn img{
+    margin-top: 0%;
+    width: 24px;
+    height: 24px;
+  }
+
+
+          
+  
+          .testimonial-card {
+              width: 100%;
+              height: 100%;
+              position: relative;
+              overflow: hidden;
+              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+          }
+          
+          .video-container {
+              position: relative;
+              width: 100%;
+              height: 100%;
+          }
+          
+          .video-thumbnail {
+              position: relative;
+              width: 100%;
+              height: 100%;
+               display: block; /* Pastikan ini ada */
+              object-fit: cover;
+                cursor: pointer; /* Tunjukkan bahwa bisa diklik */
+          }
+          
+          .thumbnail-overlay {
+              position: absolute;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+            background: linear-gradient(to bottom, #ffd95c00 0%, #ffd95c00 40%, #FFD85C 100%);
+              display: flex;
+              flex-direction: column;
+              justify-content: flex-end;
+              padding: 20px;
+              box-sizing: border-box;
+          }
+          
+          .thumbnail-logo {
+              position: absolute;
+              top: 13px;
+              left: 15px;
+              border-radius: 8px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+          }
+          
+          .thumbnail-logo img {
+              width: 30px;
+              height: 32px;
+          }
+          
+          .thumbnail-text {
+              color: white;
+              font-family: 'Montserrat', sans-serif;
+          }
+          
+          .thumbnail-name {
+              font-size: 16px;
+              font-weight: 700;
+              margin-bottom: 5px;
+          }
+          
+          .thumbnail-role {
+              font-size: 12px;
+              font-weight: 400;
+          }
+          
+          .play-button {
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              width: 60px;
+              height: 60px;
+              background-color: rgba(255, 255, 255, 0.8);
+              border-radius: 50%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              cursor: pointer;
+              transition: all 0.3s;
+              z-index: 2;
+          }
+          
+          .play-button:hover {
+              background-color: rgba(255, 255, 255, 0.9);
+              transform: translate(-50%, -50%) scale(1.05);
+          }
+          
+          .play-button::after {
+              content: "";
+              display: block;
+              width: 0;
+              height: 0;
+              border-top: 15px solid transparent;
+              border-bottom: 15px solid transparent;
+              border-left: 25px solid #FFD85C;
+              margin-left: 5px;
+          }
+          
+          .video-iframe {
+              position: absolute;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+              border: none;
+              z-index: 1;
+          }
+          
+          /* Hide controls initially */
+          .video-iframe::-webkit-media-controls {
+              display: none !important;
+          }
+
+          .testimonial-frame{
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 26px;
+            margin-top: 26px;
+          }
