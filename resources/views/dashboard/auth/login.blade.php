@@ -1,110 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Merchant Login</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        .promo-section {
-            color: white;
-            padding: 40px;
-            /* border-radius: 50px; */
-            height: 100%; /* Changed to 100vh for full viewport height */
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background-image: url('{{ asset('img/image-login.png')}}');
-            background-size: cover;
-            position: relative;
-        }
-        .promo-section h1 {
-            font-size: 2.5rem;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-        .promo-section p {
-            font-size: 1.2rem;
-            margin-bottom: 20px;
-        }
-        .promo-section .logo {
-            max-width: 100px;
-            margin-bottom: 20px;
-        }
-        .login-section {
-            padding: 200px;
-            display: flex;
-            flex-direction: column;
-            /* justify-content: center; */
-            height: 100vh;
-        }
-        .login-section h2 {
-            font-weight: bold;
-            margin-bottom: 30px;
-            text-align: center;
-        }
-        .form-control {
-            border-radius: 10px;
-            border: 1px solid #ccc;
-            padding: 10px;
-        }
-        .btn-login {
-            background-color: #000;
-            color: white;
-            border-radius: 10px;
-            padding: 10px 20px;
-            width: 100%;
-            font-weight: bold;
-        }
-        .forgot-password, .register-link {
-            font-size: 0.9rem;
-            color: #6c757d;
-            text-align: center;
-            margin-top: 10px;
-        }
-        .register-link a {
-            color: #6c757d;
-            text-decoration: none;
-        }
-        .register-link a:hover {
-            text-decoration: underline;
-        }
-    </style>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login Page</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous" />
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="{{ asset('template/auth/css/style.css') }}">
+
 </head>
+
 <body>
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-md-6 p-5">
-                <div class="promo-section">
-                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACklEQVR4nGMAAQAABQABDQottAAAAABJRU5ErkJggg==" alt="Logo" class="logo">
-                    <h1>Ayo bangun usaha bersama kami dan tingkat skalaibilitas</h1>
-                    <p>Beli semurah nyo jual semahalnyo</p>
+    <div class="container-fluid login-container">
+        <div class="row w-100 rounded overflow-hidden flex-column flex-md-row">
+            <div class="col-md-7 position-relative p-0 overflow-hidden rounded-4 order-2 order-md-1">
+                <div class="bg-image-wrapper position-absolute top-0 start-0 w-100 h-100">
+                    <img src="{{ asset('template/auth/img/bg-form.png') }}" alt="bg-form.png"
+                        class="w-100 h-100 object-fit-cover" style="object-fit: cover;" />
+                </div>
+                <div class="position-relative z-1 p-5 h-100 w-100">
+                    <h2 class="title-bg-form">Ayo bangun usaha <br>
+                        bersama kami dan <br>
+                        tingkat skalabilitas</h2>
+                    <p class="description-bg-form">Beli semurah nya jual semahalnya</p>
+                    <img src="{{ asset('template/auth/img/logo-secondary.png') }}"
+                        style="position: absolute; top: 40px; right: 40px" class="bg-logo-secondary" alt="logo-secondary.png">
+                    <img src="{{ asset('template/auth/img/icon-form.png') }}"
+                        class="position-absolute bottom-0 start-50 translate-middle-x icon-form-bottom" alt="icon-form.png">
+
                 </div>
             </div>
-            <div class="col-md-6 login-section">
-                <div style="width: 100%; text-align: center; margin-bottom:20px;">
-                    <img src="{{ asset('img/logo-login.png')}}" style="width: 100px;" alt="">
-                </div>
-                <h2>Masuk sebagai Merchant</h2>
-                <form class="form w-100" novalidate="novalidate" id="kt_sign_in_form" action="{{ route($route. 'store') }}" method="POST">
-                @csrf
-                    <div class="mb-3">
-                        <label for="email" class="form-label">Email</label>
-                        <input type="email" class="form-control" id="email" value="admin@bikinusaha.id" name="email" required>
+
+            <div class="col-md-5 d-flex align-items-center justify-content-center py-5 order-1 order-md-2">
+                <form class="form-container">
+                    <div class="text-center mb-5">
+                        <img src="{{ asset('template/auth/img/logo-primary.png') }}" alt="logo-primary.png">
                     </div>
-                    <div class="mb-3">
-                        <label for="password" class="form-label">Kata sandi</label>
-                        <input type="password" class="form-control" id="password" name="password" required>
+
+                    <h1 class="text-center mb-5 fw-extrabold"><strong>Ayo cari produk termurah sekarang!</strong></h1>
+
+                    <!-- Email -->
+                    <div class="mb-4">
+                        <label for="email" class="label-form-component mb-2">Email</label>
+                        <div class="input-wrapper">
+                            <input type="email" class="input-form-component form-control pe-5" id="email"
+                                placeholder="Masukkan email anda ..." />
+                            <x-heroicon-o-at-symbol class="input-icon-right icon-form-component" />
+                        </div>
                     </div>
-                    <button type="submit" class="btn btn-login mb-3">Masuk dan Mulai</button>
-                    {{-- <p class="forgot-password">Lupa kata sandi?</p>
-                    <p class="register-link">Apakah anda belum memiliki akun? <a href="#">Daftar Sekarang</a></p>
-                    <p class="register-link">Dengan login atau mendaftar, saya setuju</p>
-                    <p class="register-link">Persyaratan penggunaan dan kebijakan privasi</p> --}}
+
+                    <!-- Password -->
+                    <div class="mb-4">
+                        <label for="password" class="label-form-component mb-2">Kata sandi</label>
+                        <div class="input-wrapper">
+                            <input type="password" class="input-form-component form-control pe-5" id="password"
+                                placeholder="Masukkan kata sandi anda ..." />
+                            <x-heroicon-o-lock-closed class="input-icon-right icon-form-component" />
+                        </div>
+                    </div>
+
+
+                    <!-- Button -->
+                    <button type="submit" class="btn button-form-component-black w-100 mb-3">Masuk dan Mulai</button>
+                    <button type="button" class="btn button-form-component-transparent w-100">Lupa kata sandi?</button>
+
+
+                    <div class="text-center my-5">
+                        <p class="app-text-dark">Apakah anda belum memiliki akun? <a
+                                class="text-decoration-none app-text-primary" href=""><strong>Daftar
+                                    Sekarang</strong></a></p>
+                    </div>
+
+                    <div class="d-flex justify-content-center">
+                        <p class="text-center">Dengan login atau mendaftar, saya setuju
+                            <strong>Persyaratan penggunaan</strong> dan <strong>kebijakan privasi</strong>
+                        </p>
+                    </div>
                 </form>
             </div>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous">
+    </script>
 </body>
+
 </html>
