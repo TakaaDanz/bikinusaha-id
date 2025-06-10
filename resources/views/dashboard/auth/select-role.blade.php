@@ -25,10 +25,10 @@
                         class="w-100 h-100 object-fit-cover" style="object-fit: cover;" />
                 </div>
                 <div class="position-relative z-1 p-5 h-100 w-100">
-                    <h2 class="title-bg-form">Ayo bangun usaha <br>
+                    <h2 class="title-bg-form pt-lg-3 ps-lg-4">Ayo bangun usaha <br>
                         bersama kami dan <br>
                         tingkat skalabilitas</h2>
-                    <p class="description-bg-form">Beli semurah nya jual semahalnya</p>
+                    <p class="description-bg-form ps-lg-4">Beli semurah nya jual semahalnya</p>
                     <img src="{{ asset('template/auth/img/logo-secondary.png') }}"
                         style="position: absolute; top: 50px; right: 50px" class="bg-logo-secondary" alt="logo-secondary.png">
                     <img src="{{ asset('template/auth/img/icon-form.png') }}"
