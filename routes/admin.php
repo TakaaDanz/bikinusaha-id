@@ -23,6 +23,7 @@ use App\Http\Controllers\Admin\AuthController;
 
 Route::prefix('dashboard')->name('dashboard.')->controller(AuthController::class)->group(function () {
     Route::get('/login', 'login')->name('authentications.login');
+    Route::get('/register', 'register')->name('authentications.register');
     Route::post('/store', 'store')->name('authentications.store');
     Route::get('/register', 'register')->name('authentications.register'); // Redirects to select-role
     Route::get('/register/{role}', 'register')->name('authentications.register.with-role')

@@ -4,21 +4,18 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Login Page</title>
-
+    <title>Bikinusaha | Login</title>
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous" />
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
-
     <link rel="stylesheet" href="{{ asset('template/auth/css/style.css') }}">
-
 </head>
 
 <body>
     <div class="container-fluid login-container">
-        <div class="row w-100 rounded overflow-hidden flex-column flex-md-row">
+        <div class="row w-100 rounded overflow-hidden flex-column flex-md-row py-3">
             <div class="col-md-7 position-relative p-0 overflow-hidden rounded-4 order-2 order-md-1">
                 <div class="bg-image-wrapper position-absolute top-0 start-0 w-100 h-100 p-4">
                     <img src="{{ asset('template/auth/img/bg-form.png') }}" alt="bg-form.png"

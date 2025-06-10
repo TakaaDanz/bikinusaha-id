@@ -47,6 +47,11 @@ class AuthController extends Controller
         return view($this->view . 'login');
     }
 
+    public function register()
+    {
+        return view($this->view . 'register');
+    }
+
 
     /**
      * Show the form for creating a new resource.
