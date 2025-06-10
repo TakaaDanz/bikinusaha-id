@@ -37,9 +37,9 @@ class PermissionSeeder extends Seeder
              }
          }
  
-         $validator2 = \Validator::make(['name' => 'content_dashboard'], $rules);
+         $validator2 = Validator::make(['name' => 'content_dashboard'], $rules);
          if ($validator2->fails()) {
-             \Log::error('Validation failed for permission "content_dashboard": ' . $validator2->errors()->first());
+             Log::error('Validation failed for permission "content_dashboard": ' . $validator2->errors()->first());
          } else {
              $permission2 = Permission::create(['name' => 'content_dashboard']);
              $superAdminRole = Role::where('name', 'super_admin')->first();

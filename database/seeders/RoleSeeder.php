@@ -25,6 +25,14 @@ class RoleSeeder extends Seeder
             [
                 'name' => 'admin',
                 'guard_name' => 'web',
+            ],
+            [
+                'name' => 'distributor',
+                'guard_name' => 'web',
+            ],
+            [
+                'name' => 'user',
+                'guard_name' => 'web',
             ]
         ];
 

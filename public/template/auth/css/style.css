@@ -113,8 +113,44 @@ body {
 }
 
 .icon-form-bottom {
-  width: 800px;
+  width: 750px;
 }
+
+/* CSS Register */
+  .role-option {
+      display: none;
+  }
+  .role-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: center;
+      height: 100%;
+  }
+  .role-option:checked + .role-label {
+      border-color: #FFD85C;
+      background-color: #f8f9fa;
+  }
+  .role-option:checked + .role-label .text-role-cs {
+      color: #FFD85C;
+      font-weight: bold;
+  }
+  .text-role-cs {
+      font-size: 16px;
+      color: #6c757d;
+      transition: all 0.3s;
+  }
+  .roles-container {
+      display: flow-root;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 20px;
+  }
 
 @media (max-width: 768px) {
   .title-bg-form {

@@ -20,25 +20,25 @@
     <div class="container-fluid login-container">
         <div class="row w-100 rounded overflow-hidden flex-column flex-md-row">
             <div class="col-md-7 position-relative p-0 overflow-hidden rounded-4 order-2 order-md-1">
-                <div class="bg-image-wrapper position-absolute top-0 start-0 w-100 h-100">
+                <div class="bg-image-wrapper position-absolute top-0 start-0 w-100 h-100 p-4">
                     <img src="{{ asset('template/auth/img/bg-form.png') }}" alt="bg-form.png"
                         class="w-100 h-100 object-fit-cover" style="object-fit: cover;" />
                 </div>
                 <div class="position-relative z-1 p-5 h-100 w-100">
-                    <h2 class="title-bg-form">Ayo bangun usaha <br>
+                    <h2 class="title-bg-form pt-lg-5 ps-lg-5">Ayo bangun usaha <br>
                         bersama kami dan <br>
                         tingkat skalabilitas</h2>
-                    <p class="description-bg-form">Beli semurah nya jual semahalnya</p>
+                    <p class="description-bg-form ps-lg-5">Beli semurah nya jual semahalnya</p>
                     <img src="{{ asset('template/auth/img/logo-secondary.png') }}"
-                        style="position: absolute; top: 40px; right: 40px" class="bg-logo-secondary" alt="logo-secondary.png">
+                        style="position: absolute; top: 55px; right: 70px" class="bg-logo-secondary" alt="logo-secondary.png">
                     <img src="{{ asset('template/auth/img/icon-form.png') }}"
-                        class="position-absolute bottom-0 start-50 translate-middle-x icon-form-bottom" alt="icon-form.png">
-
+                        class="position-absolute bottom-0 start-50 translate-middle-x icon-form-bottom" style="top: 530px;" alt="icon-form.png">
                 </div>
             </div>
 
             <div class="col-md-5 d-flex align-items-center justify-content-center py-5 order-1 order-md-2">
-                <form class="form-container">
+                <form method="POST" action="{{ route('dashboard.authentications.store') }}" class="form-container" enctype="multipart/form-data" id="xss-validation">
+                    @csrf
                     <div class="text-center mb-5">
                         <img src="{{ asset('template/auth/img/logo-primary.png') }}" alt="logo-primary.png">
                     </div>
@@ -49,7 +49,7 @@
                     <div class="mb-4">
                         <label for="email" class="label-form-component mb-2">Email</label>
                         <div class="input-wrapper">
-                            <input type="email" class="input-form-component form-control pe-5" id="email"
+                            <input type="email" class="input-form-component form-control pe-5" id="email" name="email" 
                                 placeholder="Masukkan email anda ..." />
                             <x-heroicon-o-at-symbol class="input-icon-right icon-form-component" />
                         </div>
@@ -59,7 +59,7 @@
                     <div class="mb-4">
                         <label for="password" class="label-form-component mb-2">Kata sandi</label>
                         <div class="input-wrapper">
-                            <input type="password" class="input-form-component form-control pe-5" id="password"
+                            <input type="password" class="input-form-component form-control pe-5" id="password" name="password"
                                 placeholder="Masukkan kata sandi anda ..." />
                             <x-heroicon-o-lock-closed class="input-icon-right icon-form-component" />
                         </div>
@@ -72,9 +72,9 @@
 
 
                     <div class="text-center my-5">
-                        <p class="app-text-dark">Apakah anda belum memiliki akun? <a
-                                class="text-decoration-none app-text-primary" href=""><strong>Daftar
-                                    Sekarang</strong></a></p>
+                        <p class="app-text-dark">Apakah anda belum memiliki akun? 
+                            <a class="text-decoration-none app-text-primary" href={{ route('dashboard.authentications.select-role') }} ><strong>DaftarSekarang</strong></a>
+                        </p>
                     </div>
 
                     <div class="d-flex justify-content-center">

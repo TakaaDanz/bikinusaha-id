@@ -19,7 +19,7 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        $roles = Role::whereIn('name', ['super_admin', 'admin'])
+        $roles = Role::whereIn('name', ['super_admin', 'admin', 'distributor', 'user'])
             ->pluck('uuid', 'name')
             ->toArray();
 

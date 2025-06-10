@@ -21,6 +21,11 @@ use App\Http\Controllers\Admin\AuthController;
 Route::prefix('dashboard')->name('dashboard.')->controller(AuthController::class)->group(function () {
     Route::get('/login', 'login')->name('authentications.login');
     Route::post('/store', 'store')->name('authentications.store');
+    Route::get('/register', 'register')->name('authentications.register'); // Redirects to select-role
+    Route::get('/register/{role}', 'register')->name('authentications.register.with-role')
+        ->where('role', '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'); // UUID pattern
+    Route::get('/select-role', 'selectRole')->name('authentications.select-role');
+    Route::post('/register-store', 'registerStore')->name('authentications.register-store');
     Route::get('/logout', 'logout')->name('authentications.logout');
     Route::get('/forgot-password', 'forgotPassword')->name('authentications.forgot-password');
     Route::get('/test-event', 'testEvent')->name('authentications.test-event');
