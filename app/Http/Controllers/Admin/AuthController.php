@@ -66,7 +66,7 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect()->route($this->route.'login');
+        return redirect()->route($this->route . 'login');
     }
 
     /**
@@ -115,7 +115,7 @@ class AuthController extends Controller
         return view($this->view . 'select-role');
     }
 
-    public function register(Request $request)
+    public function registerRole(Request $request)
     {
         // If accessed directly without selecting role, redirect to role selection
         if (!$request->has('role') && !$request->route('role')) {
@@ -124,10 +124,10 @@ class AuthController extends Controller
 
         // Get role from either query parameter or route parameter
         $roleUuid = $request->input('role') ?? $request->route('role');
-        
+
         // Validate role exists
         $role = Role::where('uuid', $roleUuid)->whereIn('name', ['distributor', 'user'])->first();
-        
+
         if (!$role) {
             return redirect()->route($this->route . 'select-role')
                 ->with('error', 'Silakan pilih role yang valid');
