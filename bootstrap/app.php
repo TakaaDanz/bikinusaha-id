@@ -41,6 +41,14 @@ $app->singleton(
     App\Exceptions\Handler::class
 );
 
+
+// REGIONAL CONFIG
+// $app->withFacades();
+// $app->withEloquent();
+// $app->register(Laravolt\Indonesia\ServiceProvider::class);
+// $app->configure('laravolt');
+// class_alias(Laravolt\Indonesia\Facade::class, 'Indonesia');
+
 /*
 |--------------------------------------------------------------------------
 | Return The Application
