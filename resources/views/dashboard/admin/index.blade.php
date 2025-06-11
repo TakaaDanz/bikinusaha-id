@@ -45,7 +45,7 @@
                             </span>
                             <!--end::Export-->
                             <!--begin::Add user-->
-                            <a href="{{ route($route . 'create') }}" class="btn btn-primary">
+                            <a href="{{ route($route . 'create') }}" class="btn btn-create-cs">
                                 <!--begin::Svg Icon | path: icons/duotune/arrows/arr075.svg-->
                                 <span class="svg-icon svg-icon-2">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
@@ -69,15 +69,15 @@
                 <div class="card-body py-4">
                     <!--begin::Table-->
                     <table class="table align-middle table-row-dashed fs-6 gy-5" id="kt_table_users">
-                        <thead>
-                            <tr class="text-start text-muted fw-bolder fs-7 text-uppercase gs-0">
-                                <th>No</th>
+                        <thead class="pb-3" style="background: #F6F8FA">
+                            <tr class="fw-bolder fs-7 text-uppercase gs-0">
+                                <th class="text-black text-center">No</th>
                                 <th>Nama</th>
                                 <th>No Telepon</th>
                                 <th>Email</th>
                                 <th>Tanggal Dibuat</th>
                                 <th>Tanggal Diedit</th>
-                                <th>Actions</th>
+                                <th class="text-black text-center">Actions</th>
                             </tr>
                         </thead>
                         <tbody class="text-gray-600 fw-bold">

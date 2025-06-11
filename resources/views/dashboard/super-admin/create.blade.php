@@ -44,7 +44,7 @@
             </div>
             <!--end::Card header-->
             <!--begin::Card body-->
-            <form method="POST" action="{{ route('super-admins.store') }}" class="needs-validation" enctype="multipart/form-data" id="xss-validation">
+            <form method="POST" action="{{ route('dashboard.super-admins.store') }}" class="needs-validation" enctype="multipart/form-data" id="xss-validation">
                 @csrf
                 @include($view.'field')
             </form>

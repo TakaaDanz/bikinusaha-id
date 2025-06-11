@@ -44,7 +44,7 @@
             </div>
             <!--end::Card header-->
             <!--begin::Card body-->
-            <form method="POST" action="{{ route('super-admins.update' , e($data->id)) }}" class="needs-validation" id="xss-validation"
+            <form method="POST" action="{{ route('dashboard.super-admins.update' , e($data->id)) }}" class="needs-validation" id="xss-validation"
                 enctype="multipart/form-data">
                 @csrf
                 @method('PUT')

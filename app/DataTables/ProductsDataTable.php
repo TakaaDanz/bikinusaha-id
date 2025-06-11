@@ -24,7 +24,7 @@ class ProductsDataTable extends DataTable
     public function html()
     {
         return $this->builder()
-        ->setTableId('kt_table_users')
+        ->setTableId('kt_table_products')
         ->columns($this->getColumns())
         ->minifiedAjax()
         ->dom('Bfrtip')
@@ -47,10 +47,13 @@ class ProductsDataTable extends DataTable
                   ->width(60)
                   ->addClass('text-center'),
             Column::make('id'),
+            Column::make('merchant_id'),
+            Column::make('code'),
             Column::make('name'),
-            Column::make('category'),
             Column::make('description'),
-            Column::make('is_recommended'),
+            Column::make('price'),
+            Column::make('stock'),
+            Column::make('unit'),
             Column::make('created_at'),
             Column::make('updated_at'),
         ];

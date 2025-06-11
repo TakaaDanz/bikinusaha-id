@@ -3,6 +3,9 @@
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\Admin\PermissionController;
+use App\Http\Controllers\Admin\SuperAdminController;
+use App\Http\Controllers\Admin\MerchantController;
+use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\AuthController;
@@ -55,6 +58,50 @@ Route::prefix('dashboard')->name('dashboard.')->controller(AdminController::clas
             Route::put('/edit/update/{id}', 'update')->name('permissions.update');
             Route::get('/detail/{id}', 'show')->name('permissions.show');
             Route::delete('/delete/{id}', 'destroy')->name('permissions.destroy');
+        });
+
+        // Super Admin
+        Route::prefix('super-admins')->controller(SuperAdminController::class)->group(function () {
+            Route::get('/', 'index')->name('super-admins.index');
+            Route::get('/create', 'create')->name('super-admins.create');
+            Route::post('/create/store', 'store')->name('super-admins.store');
+            Route::get('/edit/{id}', 'edit')->name('super-admins.edit');
+            Route::put('/edit/update/{id}', 'update')->name('super-admins.update');
+            Route::get('/detail/{id}', 'show')->name('super-admins.show');
+            Route::delete('/delete/{id}', 'destroy')->name('super-admins.destroy');
+        });
+
+        // Admin
+        Route::prefix('admins')->controller(AdminController::class)->group(function () {
+            Route::get('/', 'index')->name('admins.index');
+            Route::get('/create', 'create')->name('admins.create');
+            Route::post('/create/store', 'store')->name('admins.store');
+            Route::get('/edit/{id}', 'edit')->name('admins.edit');
+            Route::put('/edit/update/{id}', 'update')->name('admins.update');
+            Route::get('/detail/{id}', 'show')->name('admins.show');
+            Route::delete('/delete/{id}', 'destroy')->name('admins.destroy');
+        });
+
+        // Product
+        Route::prefix('products')->controller(ProductController::class)->group(function () {
+            Route::get('/', 'index')->name('products.index');
+            Route::get('/create', 'create')->name('products.create');
+            Route::post('/create/store', 'store')->name('products.store');
+            Route::get('/edit/{id}', 'edit')->name('products.edit');
+            Route::put('/edit/update/{id}', 'update')->name('products.update');
+            Route::get('/detail/{id}', 'show')->name('products.show');
+            Route::delete('/delete/{id}', 'destroy')->name('products.destroy');
+        });
+
+        // Merchant
+        Route::prefix('merchants')->controller(MerchantController::class)->group(function () {
+            Route::get('/', 'index')->name('merchants.index');
+            Route::get('/create', 'create')->name('merchants.create');
+            Route::post('/create/store', 'store')->name('merchants.store');
+            Route::get('/edit/{id}', 'edit')->name('merchants.edit');
+            Route::put('/edit/update/{id}', 'update')->name('merchants.update');
+            Route::get('/detail/{id}', 'show')->name('merchants.show');
+            Route::delete('/delete/{id}', 'destroy')->name('merchants.destroy');
         });
     });
 });

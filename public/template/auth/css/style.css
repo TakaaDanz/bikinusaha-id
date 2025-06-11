@@ -116,6 +116,24 @@ body {
   width: 750px;
 }
 
+.btn-product-item-dashboard{
+  background: #FFD85C;
+  color: #000;
+  height: auto;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.btn-create-cs {
+  background: linear-gradient(90deg, #FFD85C 0%, #E3AE02 100%);
+  color: #fff;
+  height: auto;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
 /* CSS Register */
   .role-option {
       display: none;

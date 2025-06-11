@@ -40,7 +40,7 @@
                     <div class="d-flex justify-content-end" data-kt-user-table-toolbar="base">
                         <!--end::Export-->
                         <!--begin::Add user-->
-                            <a href="{{ route('super-admins.create') }}" class="btn btn-primary">
+                            <a href="{{ route('dashboard.super-admins.create') }}" class="btn btn-create-cs">
                             <!--begin::Svg Icon | path: icons/duotune/arrows/arr075.svg-->
                             <span class="svg-icon svg-icon-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -62,13 +62,13 @@
                 <!--begin::Table-->
                 <table class="table align-middle table-row-dashed fs-6 gy-5" id="kt_table_users">
                     <!--begin::Table head-->
-                    <thead>
+                    <thead class="pb-3" style="background: #F6F8FA">
                         <!--begin::Table row-->
-                        <tr class="text-start text-muted fw-bolder fs-7 text-uppercase gs-0">
-                            <th class="min-w-25px">No</th>
-                            <th class="min-w-125px">Nama</th>
-                            <th class="min-w-125px">Email</th>
-                            <th class="text-end min-w-100px">Aksi</th>
+                        <tr class="fw-bolder fs-7 text-uppercase gs-0">
+                            <th class="text-black text-center min-w-25px">No</th>
+                            <th class="text-black min-w-125px">Nama</th>
+                            <th class="text-black min-w-125px">Email</th>
+                            <th class="text-black text-center min-w-100px">Aksi</th>
                         </tr>
                         <!--end::Table row-->
                     </thead>
@@ -83,7 +83,7 @@
                             @foreach ($datas as $data)
                             <tr>
                                 <!--begin::User=-->
-                                <td>
+                                <td class="text-center">
                                     {{ $no++ }}
                                 </td>
                                 <!--end::User=-->
@@ -105,7 +105,7 @@
 
                                 <!--begin::Joined-->
                                 <!--begin::Action=-->
-                                <td class="text-end">
+                                <td class="text-center">
                                     <a href="#" class="btn btn-light btn-active-light-primary btn-sm" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">Aksi
                                     <!--begin::Svg Icon | path: icons/duotune/arrows/arr072.svg-->
                                         <span class="svg-icon svg-icon-5 m-0">
@@ -119,10 +119,10 @@
                                     <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-bold fs-7 w-125px py-4" data-kt-menu="true">
                                         <!--begin::Menu item-->
                                         <div class="menu-item px-3">
-                                            <a href="{{ route('super-admins.show', $data->id) }}" class="menu-link px-3">Detail</a>
+                                            <a href="{{ route('dashboard.super-admins.show', $data->id) }}" class="menu-link px-3">Detail</a>
                                         </div>
                                         <div class="menu-item px-3">
-                                            <a href="{{ route('super-admins.edit', $data->id) }}" class="menu-link px-3">Edit</a>
+                                            <a href="{{ route('dashboard.super-admins.edit', $data->id) }}" class="menu-link px-3">Edit</a>
                                         </div>
                                         <!--end::Menu item-->
                                         <!--begin::Menu item-->

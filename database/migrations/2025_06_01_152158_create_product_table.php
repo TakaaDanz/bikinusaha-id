@@ -16,9 +16,9 @@ return new class extends Migration
             $table->uuid('merchant_id')->nullable();
             $table->string('code');
             $table->string('name');
-            $table->string('description');
-            $table->string('price');
-            $table->string('stock');
+            $table->text('description');
+            $table->decimal('price', 15, 2);
+            $table->integer('stock');
             $table->string('unit');
             $table->timestamps();
             $table->softDeletes();

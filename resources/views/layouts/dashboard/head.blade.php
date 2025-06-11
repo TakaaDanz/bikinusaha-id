@@ -24,6 +24,7 @@
 <!--begin::Global Stylesheets Bundle(used by all pages)-->
 <link href="{{asset('template/base-admin/dist/assets/plugins/global/plugins.bundle.css')}}" rel="stylesheet" type="text/css" />
 <link href="{{asset('template/base-admin/dist/assets/css/style.bundle.css')}}" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" href="{{ asset('template/auth/css/style.css') }}">
 <!--end::Global Stylesheets Bundle-->
 
 {{--  LINK PAYMENT MIDTRANS  --}}
