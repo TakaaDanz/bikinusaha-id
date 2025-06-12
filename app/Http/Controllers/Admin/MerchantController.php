@@ -14,6 +14,8 @@ use RealRashid\SweetAlert\Facades\Alert;
 use App\Models\Merchant;
 use App\Models\User;
 
+use Laravolt\Indonesia\Models\Province;
+
 use App\DataTables\MerchantDataTable;
 
 use App\Helpers\Media;
@@ -38,6 +40,9 @@ class MerchantController extends Controller
      */
     public function index(MerchantDataTable $dataTable)
     {
+        $provinces = Province::all();
+        // dd($provinces);
+
         return $dataTable->render($this->view . 'index');
 
         // dd($dataTable);
@@ -58,15 +63,15 @@ class MerchantController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'user_id' => 'required|exists:users,id', 
+            'user_id' => 'required|exists:users,id',
             'code' => 'required|unique:merchant,code|max:50',
             'name' => 'required|max:100',
             'type' => 'required|max:50',
             'business_type' => 'required|integer',
             'business_sector' => 'required|integer',
-            'province' => 'required|max:100', 
-            'city' => 'required|max:100', 
-            'balance' => 'required|numeric|min:0',  
+            'province' => 'required|max:100',
+            'city' => 'required|max:100',
+            'balance' => 'required|numeric|min:0',
         ]);
 
         $input = $request->all();
@@ -97,9 +102,9 @@ class MerchantController extends Controller
      */
     public function show(string $id)
     {
-        $data = $this->model->where('id' , $id)->first();
+        $data = $this->model->where('id', $id)->first();
         $users = User::all();
-        return view($this->view.'detail' , [
+        return view($this->view . 'detail', [
             'users' => $users,
             'data' => $data
         ]);
@@ -121,25 +126,25 @@ class MerchantController extends Controller
     public function update(Request $request, string $id)
     {
         $request->validate([
-            'user_id' => 'required|exists:users,id', 
-            'code' => 'required|unique:merchant,code,'.$id.'|max:50',
+            'user_id' => 'required|exists:users,id',
+            'code' => 'required|unique:merchant,code,' . $id . '|max:50',
             'name' => 'required|max:100',
             'type' => 'required|max:50',
             'business_type' => 'required|integer',
             'business_sector' => 'required|integer',
-            'province' => 'required|max:100', 
-            'city' => 'required|max:100', 
-            'balance' => 'required|numeric|min:0', 
+            'province' => 'required|max:100',
+            'city' => 'required|max:100',
+            'balance' => 'required|numeric|min:0',
         ]);
-    
+
         $input = $request->all();
-    
+
         $existingProduct = $this->model->find($id);
         if (!$existingProduct) {
             Alert::error('Error', 'Product not found');
             return back();
         }
-    
+
         // Update data produk
         $result = $this->model->where('id', $id)->update([
             'user_id' => $input['user_id'],
@@ -152,12 +157,12 @@ class MerchantController extends Controller
             'city' => $input['city'],
             'balance' => $input['balance'],
         ]);
-    
+
         if ($result) {
             Alert::success('Updated', 'Update ' . $this->title . ' Success');
             return redirect()->route($this->route . 'index');
         }
-    
+
         Alert::error('Updated', 'Update ' . $this->title . ' Failed');
         return back();
     }
@@ -173,19 +178,19 @@ class MerchantController extends Controller
         if ($validator->fails()) {
             return response()->json(['success' => false, 'message' => 'Invalid ID'], 400);
         }
-    
+
         $product = $this->model->find($id);
-    
+
         if (!$product) {
             return response()->json(['success' => false, 'message' => 'Product not found'], 404);
         }
-    
+
         $result = $this->model->where('id', $id)->forceDelete();
-    
+
         if ($result) {
             return response()->json(['success' => true, 'message' => 'Successfully deleted ' . $this->title], 200);
         }
-        
+
         return response()->json(['success' => false, 'message' => 'Failed to delete ' . $this->title], 500);
     }
 }

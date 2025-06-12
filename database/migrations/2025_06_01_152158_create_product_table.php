@@ -20,6 +20,7 @@ return new class extends Migration
             $table->decimal('price', 15, 2);
             $table->integer('stock');
             $table->string('unit');
+            $table->text('image');
             $table->timestamps();
             $table->softDeletes();
             $table->foreign('merchant_id')->references('id')->on('merchant')->onDelete('cascade');

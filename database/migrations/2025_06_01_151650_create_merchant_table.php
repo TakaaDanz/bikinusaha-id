@@ -21,6 +21,8 @@ return new class extends Migration
             $table->string('business_sector')->nullable();
             $table->string('province')->nullable();
             $table->string('city')->nullable();
+            $table->string('districts')->nullable();
+            $table->string('villages')->nullable();
             $table->integer('balance')->default(0);
             $table->timestamps();
             $table->softDeletes();

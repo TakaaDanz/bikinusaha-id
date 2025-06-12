@@ -92,6 +92,7 @@ Route::prefix('dashboard')->name('dashboard.')->controller(AdminController::clas
             Route::put('/edit/update/{id}', 'update')->name('products.update');
             Route::get('/detail/{id}', 'show')->name('products.show');
             Route::delete('/delete/{id}', 'destroy')->name('products.destroy');
+            Route::get('/catalog', 'catalogProducts')->name('products.catalog');
         });
 
         // Merchant

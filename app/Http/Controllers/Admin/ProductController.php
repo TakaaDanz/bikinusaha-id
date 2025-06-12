@@ -25,7 +25,10 @@ class ProductController extends Controller
     public $view = 'dashboard.product.';
     public $route = 'dashboard.products.';
     public $title = 'Produk';
+    protected $path = 'upload/products/';
     public $model;
+
+    use Media;
 
     public function __construct(Product $model)
     {
@@ -41,6 +44,12 @@ class ProductController extends Controller
     public function index(ProductsDataTable $dataTable)
     {
         return $dataTable->render($this->view . 'index');
+    }
+
+    public function catalogProducts()
+    {
+        $datas = Product::all();
+        return view($this->view . 'catalog', compact('datas'));
     }
 
     /**
@@ -65,9 +74,15 @@ class ProductController extends Controller
             'price' => 'required|numeric',
             'stock' => 'required|numeric',
             'unit' => 'required', 
+            'image' => 'required|mimes:jpeg,png,jpg|max:5048', 
         ]);
 
         $input = $request->all();
+
+        if ($request->hasFile('image')) {
+            $uploadedFile = $this->uploads($request->file('image'), $this->path);
+            $input['image'] = $uploadedFile['filePath'];
+        }
 
         // Create product with input data
         $result = $this->model->create([
@@ -78,6 +93,7 @@ class ProductController extends Controller
             'price' => $input['price'],
             'stock' => $input['stock'],
             'unit' => $input['unit'],
+            'image' => $input['image'],
         ]);
 
         if ($result) {
@@ -124,6 +140,7 @@ class ProductController extends Controller
             'price' => 'required|numeric',
             'stock' => 'required|numeric',
             'unit' => 'required', 
+            'image' => 'nullable|mimes:jpeg,png,jpg|max:5048', // Gambar opsional
         ]);
     
         $input = $request->all();
@@ -132,6 +149,22 @@ class ProductController extends Controller
         if (!$existingProduct) {
             Alert::error('Error', 'Product not found');
             return back();
+        }
+
+        // Jika ada file gambar baru
+        if ($request->hasFile('image')) {
+            // Hapus gambar lama jika ada
+            if (!empty($existingProduct->image)) {
+                $oldImagePath = str_replace(url('/') . '/', '', $existingProduct->image); // Convert URL ke path relatif
+                $this->removeImage($oldImagePath, $this->path);
+            }
+    
+            // Upload gambar baru
+            $uploadedFile = $this->uploads($request->file('image'), $this->path);
+            $input['image'] = $uploadedFile['filePath'];
+        } else {
+            // Pertahankan gambar lama
+            $input['image'] = $existingProduct->image;
         }
     
         // Update data produk
@@ -143,6 +176,7 @@ class ProductController extends Controller
             'price' => $input['price'],
             'stock' => $input['stock'],
             'unit' => $input['unit'],
+            'image' => $input['image'], // Gambar baru atau lama
         ]);
     
         if ($result) {
@@ -170,6 +204,10 @@ class ProductController extends Controller
     
         if (!$product) {
             return response()->json(['success' => false, 'message' => 'Product not found'], 404);
+        }
+
+        if ($product->image) {
+            $this->removeImage($product->image, 'products');
         }
     
         $result = $this->model->where('id', $id)->forceDelete();

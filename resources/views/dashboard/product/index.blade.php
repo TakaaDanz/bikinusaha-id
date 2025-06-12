@@ -45,6 +45,7 @@
                             </span>
                             <!--end::Export-->
                             <!--begin::Add user-->
+                            <a href="{{ route($route . 'catalog') }}" class="btn btn-create-cs me-5">View {{ $title ?? 'Produk' }}</a>
                             <a href="{{ route($route . 'create') }}" class="btn btn-create-cs">
                                 <!--begin::Svg Icon | path: icons/duotune/arrows/arr075.svg-->
                                 <span class="svg-icon svg-icon-2">

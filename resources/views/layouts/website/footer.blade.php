@@ -8,7 +8,7 @@
                     <div class="bg-white w-12 h-12 rounded-full">
                         <img src="{{ asset('assets/website/img/logo/logo-light-title.png') }}" alt="logo-light-title.png">
                     </div>
-                    <h1 class="font-bold text-xl">Kampung Kreasi</h1>
+                    <h1 class="font-bold text-xl">Bikin usaha</h1>
                 </div>
             </div>
 
@@ -66,7 +66,7 @@
         </div>
         <div class="flex flex-col md:flex-row items-center border-t border-gray-700 p-5 justify-center">
             <p class="text-gray-400 text-sm text-center md:text-left mt-4 md:mt-0">© <span id="footer-year">2025</span>
-                Kampung Kreasi. All Rights Reserved.
+                Bikin usaha All Rights Reserved.
             </p>
         </div>
     </footer>

@@ -4,7 +4,7 @@
         <!--begin::Copyright-->
         <div class="text-dark order-2 order-md-1">
             <span class="text-muted fw-bold me-1" id="currentYear">2025©</span>
-            <a href="http://kampungkreasi.id" target="_blank" class="text-gray-800 text-hover-primary">Kampung Kreasi</a>
+            <a href="http://kampungkreasi.id" target="_blank" class="text-gray-800 text-hover-primary">Bikin usaha All Rights Reserved.</a>
         </div>
         <!--end::Copyright-->
         <!--begin::Menu-->

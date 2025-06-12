@@ -1,6 +1,6 @@
 <base href="{{ url('/') }}">
 
-<title>Kampung Kreasi - {{ $title ?? '-' }}</title>
+<title>Bikin Usaha - {{ $title ?? '-' }}</title>
 
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta charset="utf-8" />

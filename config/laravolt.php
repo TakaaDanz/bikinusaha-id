@@ -2,6 +2,6 @@
 
 return [
     'indonesia' => [
-        'table_prefix' => 'id_',
+        'table_prefix' => 'indonesia_',
     ],
 ];

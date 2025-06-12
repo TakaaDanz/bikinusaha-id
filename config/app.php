@@ -172,6 +172,7 @@ return [
         RealRashid\SweetAlert\SweetAlertServiceProvider::class,
         Yajra\DataTables\DataTablesServiceProvider::class,
         Maatwebsite\Excel\ExcelServiceProvider::class,
+        Laravolt\Indonesia\ServiceProvider::class
     ])->toArray(),
 
     /*
@@ -189,6 +190,7 @@ return [
         'Alert' => RealRashid\SweetAlert\Facades\Alert::class,
         'DataTables' => Yajra\DataTables\Facades\DataTables::class,
         'Excel' => Maatwebsite\Excel\Facades\Excel::class,
+        'Indonesia' => Laravolt\Indonesia\Facade::class
         // 'Example' => App\Facades\Example::class,
     ])->toArray(),
 
