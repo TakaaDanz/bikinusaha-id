@@ -1,14 +1,3 @@
-    @php
-        $isBeranda = request()->is('dashboard/content') && request('key') === 'beranda';
-
-        $isTentang = request()->is('dashboard/content') && request('key') === 'tentang';
-        $isTentangPage = request()->is('dashboard/content') && request('key') === 'tentang-page';
-        $isVisiMisi = request()->is('dashboard/content') && request('key') === 'visimisi';
-        $isSchedule = request()->is('dashboard/schedule*');
-
-        $isAboutSection = $isTentangPage || $isTentang || $isVisiMisi || $isSchedule;
-    @endphp
-
     <div class="menu menu-column menu-title-gray-800 menu-state-title-primary menu-state-icon-primary menu-state-bullet-primary menu-arrow-gray-500"
         id="#kt_aside_menu" data-kt-menu="true">
         <div class="menu-item {{ request()->is('dashboard') ? 'here show' : '' }}">
@@ -38,9 +27,7 @@
         </div>
 
         <div data-kt-menu-trigger="click"
-            class="menu-item menu-accordion {{ $isBeranda || request()->is('dashboard/partner*') || request()->is('dashboard/testimonial*')
-                ? 'here show'
-                : '' }}">
+            class="menu-item menu-accordion {{ request()->is('dashboard/products*') ? 'here show' : '' }}">
             <span class="menu-link">
                 <span class="menu-icon">
                     <!--begin::Svg Icon | path: icons/duotune/general/gen022.svg-->
@@ -68,7 +55,8 @@
             </span>
             <div class="menu-sub menu-sub-accordion menu-active-bg">
                 <div class="menu-item">
-                    <a class="menu-link {{ request()->is('dashboard/content*') ? 'active' : '' }}" href="">
+                    <a class="menu-link {{ request()->is('dashboard/products') ? 'active' : '' }}"
+                        href="{{ route('dashboard.products.index') }}">
                         <span class="menu-bullet">
                             <span class="bullet bullet-dot"></span>
                         </span>
@@ -76,7 +64,8 @@
                     </a>
                 </div>
                 <div class="menu-item">
-                    <a class="menu-link {{ request()->is('dashboard/partner*') ? 'active' : '' }}" href="">
+                    <a class="menu-link {{ request()->is('dashboard/products/catalog*') ? 'active' : '' }}"
+                        href="{{ route('dashboard.products.catalog') }}">
                         <span class="menu-bullet">
                             <span class="bullet bullet-dot"></span>
                         </span>
@@ -87,7 +76,7 @@
         </div>
 
         <div data-kt-menu-trigger="click"
-            class="menu-item menu-accordion {{ request()->is('dashboard/banners*', 'dashboard/product*') ? 'here show' : '' }}">
+            class="menu-item menu-accordion {{ request()->is('dashboard/order*') ? 'here show' : '' }}">
             <span class="menu-link">
                 <span class="menu-icon">
                     <!--begin::Svg Icon | path: icons/duotune/ecommerce/ecm001.svg-->
@@ -115,15 +104,15 @@
             </span>
             <div class="menu-sub menu-sub-accordion menu-active-bg">
                 <div class="menu-item">
-                    <a class="menu-link {{ request()->is('dashboard/banners*') ? 'active' : '' }}" href="">
+                    <a class="menu-link" href="">
                         <span class="menu-bullet">
                             <span class="bullet bullet-dot"></span>
                         </span>
-                        <span class="menu-title">List</span>
+                        <span class="menu-title">List (Development)</span>
                     </a>
                 </div>
                 <div class="menu-item">
-                    <a class="menu-link {{ request()->is('dashboard/product*') ? 'active' : '' }}" href="#">
+                    <a class="menu-link" href="#">
                         <span class="menu-bullet">
                             <span class="bullet bullet-dot"></span>
                         </span>
