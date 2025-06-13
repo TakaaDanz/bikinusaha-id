@@ -18,7 +18,7 @@
 				<div class="d-flex flex-center flex-column flex-column-fluid p-10 pb-lg-20">
 					<!--begin::Logo-->
 					<a href="{{ route($route.'login') }}" class="mb-12">
-						<img alt="Logo" src="{{asset('template/base-admin/dist/assets/media/logos/kampung-kreasi/dark-logo.png')}}" class="h-75px" />
+						<img alt="Logo" src="{{asset('assets/website/img/logo/logo.png')}}" class="h-75px" />
 					</a>
 					<!--end::Logo-->
 					<!--begin::Wrapper-->

@@ -11,6 +11,7 @@
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
     <link rel="stylesheet" href="{{ asset('template/auth/css/style.css') }}">
+    <link rel="shortcut icon" href="{{ asset('template/auth/img/logo-primary.png') }}" type="image/x-icon">
 </head>
 
 <body>

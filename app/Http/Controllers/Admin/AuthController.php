@@ -90,8 +90,6 @@ class AuthController extends Controller
             return back();
         }
 
-
-
         $credentials = $request->only('email', 'password');
         if (Auth::attempt($credentials)) {
             $user = User::where('email', $request->email)->first();
