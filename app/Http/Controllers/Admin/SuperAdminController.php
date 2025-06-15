@@ -37,7 +37,7 @@ class SuperAdminController extends Controller
      */
     public function index()
     {
-        $role = Role::where('name', 'super_admin')->first();
+        $role = Role::where('name', 'admin_panel')->first();
         $datas = User::where('role_id', $role->uuid)->get();
         return view($this->view . 'index', [
             'datas' => $datas
@@ -67,8 +67,8 @@ class SuperAdminController extends Controller
 
         $input = $request->all();
 
-        $role = 'super_admin';
-        $role = Role::where('name', 'super_admin')->first();
+        $role = 'admin_panel';
+        $role = Role::where('name', 'admin_panel')->first();
 
         if (!$role) {
             Alert::error('Error', 'Role Super Admin tidak ditemukan.');

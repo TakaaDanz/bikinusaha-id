@@ -19,11 +19,7 @@ class RoleSeeder extends Seeder
     {
         $roles = [
             [
-                'name' => 'super_admin',
-                'guard_name' => 'web',
-            ],
-            [
-                'name' => 'admin',
+                'name' => 'admin_panel',
                 'guard_name' => 'web',
             ],
             [
@@ -31,7 +27,7 @@ class RoleSeeder extends Seeder
                 'guard_name' => 'web',
             ],
             [
-                'name' => 'user',
+                'name' => 'umkm',
                 'guard_name' => 'web',
             ]
         ];
@@ -43,7 +39,7 @@ class RoleSeeder extends Seeder
             }
         }
 
-        $superAdminRole = Role::where('name', 'super_admin')->first();
+        $superAdminRole = Role::where('name', 'admin_panel')->first();
         $permission = Permission::where('name', 'authentication')->first();
 
         if ($superAdminRole && $permission) {

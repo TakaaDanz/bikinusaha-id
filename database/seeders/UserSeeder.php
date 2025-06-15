@@ -19,33 +19,35 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        $roles = Role::whereIn('name', ['super_admin', 'admin', 'distributor', 'user'])
+        $roles = Role::whereIn('name', ['admin_panel', 'distributor', 'umkm'])
             ->pluck('uuid', 'name')
             ->toArray();
 
         $users = [
             [
-                'type' => 'admin',
-                'name' => 'Admin Bikin Usaha',
+                'type' => 'Admin Panel',
+                'name' => 'Admin Panel',
                 'email' => 'admin@bikinusaha.id',
                 'phone' => '088219612668',
                 'password' => Hash::make('admin123'),
-                'role' => 'super_admin',
+                'role' => 'admin_panel',
             ],
-            // [
-            //     'name' => 'Kampung Kreasi',
-            //     'email' => 'admin@kampungkreasi.id',
-            //     'phone' => '089516116283',
-            //     'password' => Hash::make('admin123'),
-            //     'role' => 'admin',
-            // ],
-            // [
-            //     'name' => 'Employee Piper',
-            //     'email' => 'employee@piper.com',
-            //     'phone' => '089516116281',
-            //     'password' => Hash::make('employee123'),
-            //     'role' => 'employee',
-            // ]
+            [
+                'type' => 'Distributor',
+                'name' => 'Distributor',
+                'email' => 'distributor@bikinusaha.id',
+                'phone' => '089516116283',
+                'password' => Hash::make('admin123'),
+                'role' => 'distributor',
+            ],
+            [
+                'type' => 'UMKM',
+                'name' => 'UMKM',
+                'email' => 'umkm@bikinusaha.com',
+                'phone' => '089516116281',
+                'password' => Hash::make('employee123'),
+                'role' => 'umkm',
+            ]
         ];
 
         foreach ($users as $user) {

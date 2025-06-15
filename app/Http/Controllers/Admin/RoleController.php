@@ -65,11 +65,11 @@ class RoleController extends Controller
 
         $input = $request->all();
 
-        // $role = Role::where('name', 'super_admin', 'admin_branch')->first();
-        $role = Role::whereIn('name', ['super_admin', 'admin_branch'])->first();
+        // $role = Role::where('name', 'admin_panel', 'admin_branch')->first();
+        $role = Role::whereIn('name', ['admin_panel', 'admin_branch'])->first();
 
         if (!$role) {
-            Alert::error('Error', 'Role super_admin atau admin_branch tidak ditemukan.');
+            Alert::error('Error', 'Role admin_panel atau admin_branch tidak ditemukan.');
             return back();
         }
 
