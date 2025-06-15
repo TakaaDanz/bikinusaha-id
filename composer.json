@@ -17,7 +17,6 @@
         "laravolt/indonesia": "^0.36.0",
         "maatwebsite/excel": "^3.1",
         "midtrans/midtrans-php": "^2.5",
-        "pusher/pusher-php-server": "^7.2",
         "realrashid/sweet-alert": "^7.2",
         "spatie/laravel-permission": "^6.9",
         "tymon/jwt-auth": "^2.1",
