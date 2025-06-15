@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DistributorController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\SuperAdminController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MerchantController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\AdminController;
@@ -39,7 +40,7 @@ Route::prefix('dashboard')->name('dashboard.')->controller(AuthController::class
 
 Route::prefix('dashboard')->name('dashboard.')->controller(AdminController::class)->group(function () {
     Route::middleware(['auth'])->group(function () {
-        Route::get('/', 'dashboard')->name('index');
+        Route::get('/', [DashboardController::class,'index'])->name('index');
 
         // Role
         Route::prefix('roles')->controller(RoleController::class)->group(function () {
