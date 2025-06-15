@@ -94,7 +94,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $user = User::where('email', $request->email)->first();
             $roleName = $user->role->name;
-            if ($roleName === 'admin_branch' || $roleName === 'super_admin') {
+            if ($roleName === 'distributor' || $roleName === 'admin_panel') {
                 return redirect()->route('dashboard.index');
             } else {
                 alert()->error('Access Denied', 'You do not have permission to access this page.')->persistent(true, false);

@@ -27,7 +27,7 @@
         </div>
 
         <div data-kt-menu-trigger="click"
-            class="menu-item menu-accordion {{ request()->is('dashboard/products*') ? 'here show' : '' }}">
+            class="menu-item menu-accordion {{ request()->is('dashboard/products*', 'dashboard/products/catalog*') ? 'here show' : '' }}">
             <span class="menu-link">
                 <span class="menu-icon">
                     <!--begin::Svg Icon | path: icons/duotune/general/gen022.svg-->
@@ -55,7 +55,7 @@
             </span>
             <div class="menu-sub menu-sub-accordion menu-active-bg">
                 <div class="menu-item">
-                    <a class="menu-link {{ request()->is('dashboard/products') ? 'active' : '' }}"
+                    <a class="menu-link {{ request()->is('dashboard/products*') ? 'active' : '' }}"
                         href="{{ route('dashboard.products.index') }}">
                         <span class="menu-bullet">
                             <span class="bullet bullet-dot"></span>
@@ -129,7 +129,7 @@
                 </div>
             </div>
             <div data-kt-menu-trigger="click"
-                class="menu-item menu-accordion {{ request()->is('dashboard/admins*') ? 'here show' : '' }}">
+                class="menu-item menu-accordion {{ request()->is('dashboard/admins*', 'dashboard/distributors*', 'dashboard/umkms*') ? 'here show' : '' }}">
                 <span class="menu-link">
                     <span class="menu-icon">
                         <!--begin::Svg Icon | path: icons/duotune/ecommerce/ecm007.svg')}}-->
@@ -154,11 +154,30 @@
                 </span>
                 <div class="menu-sub menu-sub-accordion menu-active-bg">
                     <div class="menu-item">
-                        <a class="menu-link {{ request()->is('dashboard/admins*') ? 'active' : '' }}" href="">
+                        <a class="menu-link {{ request()->is('dashboard/admins*') ? 'active' : '' }}" 
+                            href="{{ route('dashboard.admins.index') }}">
                             <span class="menu-bullet">
                                 <span class="bullet bullet-dot"></span>
                             </span>
-                            <span class="menu-title">Admin</span>
+                            <span class="menu-title">Admin Panel</span>
+                        </a>
+                    </div>
+                    <div class="menu-item">
+                        <a class="menu-link {{ request()->is('dashboard/distributors*') ? 'active' : '' }}" 
+                            href="{{ route('dashboard.distributors.index') }}">
+                            <span class="menu-bullet">
+                                <span class="bullet bullet-dot"></span>
+                            </span>
+                            <span class="menu-title">Distributor</span>
+                        </a>
+                    </div>
+                    <div class="menu-item">
+                        <a class="menu-link {{ request()->is('dashboard/umkms*') ? 'active' : '' }}" 
+                            href="{{ route('dashboard.umkms.index') }}">
+                            <span class="menu-bullet">
+                                <span class="bullet bullet-dot"></span>
+                            </span>
+                            <span class="menu-title">UMKM</span>
                         </a>
                     </div>
                 </div>

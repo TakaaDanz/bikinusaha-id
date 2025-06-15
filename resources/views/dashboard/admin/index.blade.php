@@ -1,6 +1,6 @@
 @extends('layouts.dashboard.app')
-@section('title', $title ?? 'Admin')
-@section('subtitle', $subtitle ?? 'Admin')
+@section('title', $title ?? 'Admin Panel')
+@section('subtitle', $subtitle ?? 'Admin Panel')
 @section('head')
 @endsection
 

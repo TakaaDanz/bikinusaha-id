@@ -31,7 +31,7 @@ class PermissionSeeder extends Seeder
              Log::error('Validation failed for permission "authentication": ' . $validator1->errors()->first());
          } else {
              $permission1 = Permission::create(['name' => 'authentication']);
-             $superAdminRole = Role::where('name', 'super_admin')->first();
+             $superAdminRole = Role::where('name', ['admin_panel', 'distributor'])->first();
              if ($superAdminRole) {
                  $superAdminRole->givePermissionTo($permission1);
              }
@@ -42,7 +42,7 @@ class PermissionSeeder extends Seeder
              Log::error('Validation failed for permission "content_dashboard": ' . $validator2->errors()->first());
          } else {
              $permission2 = Permission::create(['name' => 'content_dashboard']);
-             $superAdminRole = Role::where('name', 'super_admin')->first();
+             $superAdminRole = Role::where('name', ['admin_panel', 'distributor'])->first();
              if ($superAdminRole) {
                  $superAdminRole->givePermissionTo($permission2);
              }

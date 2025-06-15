@@ -1,5 +1,5 @@
 @extends('layouts.dashboard.app')
-@section('title', $title ?? 'Admin')
+@section('title', $title ?? 'Admin Panel')
 @section('subtitle' , 'Add ' . $title)
 @section('head')
 <link href="{{ asset('template/base-admin/dist/assets/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css" />

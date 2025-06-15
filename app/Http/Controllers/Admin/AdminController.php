@@ -32,8 +32,8 @@ class AdminController extends Controller
 
     public $view = 'dashboard.admin.';
     public $route = 'dashboard.admins.';
-    public $title = 'Admin Account';
-    public $subtitle = 'List Data Admin Account';
+    public $title = 'Admin Panel';
+    public $subtitle = 'List Data Admin Panel';
     public $model;
 
     public function __construct(User $model)
@@ -55,7 +55,7 @@ class AdminController extends Controller
 
     public function index(UsersDataTable $dataTable)
     {
-        return $dataTable->with(['role' => 'super_admin'])->render($this->view . 'index');
+        return $dataTable->with(['role' => 'admin_panel'])->render($this->view . 'index');
     }
 
 
@@ -83,7 +83,7 @@ class AdminController extends Controller
 
         $input = $request->all();
 
-        $role = Role::where('name', 'super_admin')->first();
+        $role = Role::where('name', 'admin_panel')->first();
         // $role = 'admin';
 
         if (!$role) {

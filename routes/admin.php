@@ -2,12 +2,14 @@
 
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\Admin\DistributorController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\SuperAdminController;
 use App\Http\Controllers\Admin\MerchantController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\UMKMController;
 use App\Http\Controllers\Admin\AuthController;
 
 /*
@@ -61,18 +63,7 @@ Route::prefix('dashboard')->name('dashboard.')->controller(AdminController::clas
             Route::delete('/delete/{id}', 'destroy')->name('permissions.destroy');
         });
 
-        // Super Admin
-        Route::prefix('super-admins')->controller(SuperAdminController::class)->group(function () {
-            Route::get('/', 'index')->name('super-admins.index');
-            Route::get('/create', 'create')->name('super-admins.create');
-            Route::post('/create/store', 'store')->name('super-admins.store');
-            Route::get('/edit/{id}', 'edit')->name('super-admins.edit');
-            Route::put('/edit/update/{id}', 'update')->name('super-admins.update');
-            Route::get('/detail/{id}', 'show')->name('super-admins.show');
-            Route::delete('/delete/{id}', 'destroy')->name('super-admins.destroy');
-        });
-
-        // Admin
+        // Admin Panel
         Route::prefix('admins')->controller(AdminController::class)->group(function () {
             Route::get('/', 'index')->name('admins.index');
             Route::get('/create', 'create')->name('admins.create');
@@ -81,6 +72,28 @@ Route::prefix('dashboard')->name('dashboard.')->controller(AdminController::clas
             Route::put('/edit/update/{id}', 'update')->name('admins.update');
             Route::get('/detail/{id}', 'show')->name('admins.show');
             Route::delete('/delete/{id}', 'destroy')->name('admins.destroy');
+        });
+
+        // Distributor
+        Route::prefix('distributors')->controller(DistributorController::class)->group(function () {
+            Route::get('/', 'index')->name('distributors.index');
+            Route::get('/create', 'create')->name('distributors.create');
+            Route::post('/create/store', 'store')->name('distributors.store');
+            Route::get('/edit/{id}', 'edit')->name('distributors.edit');
+            Route::put('/edit/update/{id}', 'update')->name('distributors.update');
+            Route::get('/detail/{id}', 'show')->name('distributors.show');
+            Route::delete('/delete/{id}', 'destroy')->name('distributors.destroy');
+        });
+
+        // UMKM
+        Route::prefix('umkms')->controller(UMKMController::class)->group(function () {
+            Route::get('/', 'index')->name('umkms.index');
+            Route::get('/create', 'create')->name('umkms.create');
+            Route::post('/create/store', 'store')->name('umkms.store');
+            Route::get('/edit/{id}', 'edit')->name('umkms.edit');
+            Route::put('/edit/update/{id}', 'update')->name('umkms.update');
+            Route::get('/detail/{id}', 'show')->name('umkms.show');
+            Route::delete('/delete/{id}', 'destroy')->name('umkms.destroy');
         });
 
         // Product

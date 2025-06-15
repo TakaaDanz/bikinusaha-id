@@ -15,7 +15,7 @@ class LoginTest extends TestCase
 
     public function test_admin_branch_can_login_successfully()
     {
-        $role = Role::where('name' , 'super_admin')->first();
+        $role = Role::where('name' , ['admin_panel', 'distributor'])->first();
         $user = User::factory()->create([
             'name' => 'admin@example.com',
             'email' => 'admin@example.com',
