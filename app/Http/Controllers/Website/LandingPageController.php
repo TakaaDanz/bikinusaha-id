@@ -91,7 +91,10 @@ class LandingPageController extends Controller
      */
     public function index()
     {
-        return view($this->view_landing. 'index');
+        $products = Product::get();
+        return view($this->view_landing. 'index' ,[
+            'products' => $products
+        ]);
     }
 
     /**
