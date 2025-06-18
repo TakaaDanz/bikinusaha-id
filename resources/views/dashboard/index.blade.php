@@ -47,7 +47,6 @@
                         </div>
                         <div class="card-body text-center">
                             <h1 class="text-dark mb-0" id="counter-admin" style="font-weight: 800">
-                                {{ isset($datas['umkm']) ? $datas['umkm']->count() : 0 }}
                                 jumlah pesanan
                             </h1>
                         </div>

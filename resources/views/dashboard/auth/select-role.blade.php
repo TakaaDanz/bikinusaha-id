@@ -60,12 +60,12 @@
                                 </label>
                             </div>
                             <div class="role-item">
-                                <input type="radio" id="user" name="role" 
-                                    value="{{ \App\Models\Role::where('name', 'user')->first()->uuid }}" 
+                                <input type="radio" id="umkm" name="role" 
+                                    value="{{ \App\Models\Role::where('name', 'umkm')->first()->uuid }}" 
                                     class="role-option" required>
-                                <label for="user" class="role-label">
+                                <label for="umkm" class="role-label">
                                     <div>
-                                        <h5 class="text-role-cs">User</h5>
+                                        <h5 class="text-role-cs">UMKM</h5>
                                     </div>
                                 </label>
                             </div>

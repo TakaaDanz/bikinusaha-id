@@ -52,7 +52,7 @@ class UserSeeder extends Seeder
 
         foreach ($users as $user) {
             if (!User::where('email', $user['email'])->exists()) {
-                User::create([
+                $createdUser = User::create([
                     'type' => $user['type'],
                     'name' => $user['name'],
                     'email' => $user['email'],
@@ -60,7 +60,9 @@ class UserSeeder extends Seeder
                     'password' => $user['password'],
                     'role_id' => $roles[$user['role']],
                 ]);
+
+                $createdUser->assignRole($user['role']);
             }
-        }        
+        }
     }
 }

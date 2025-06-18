@@ -24,6 +24,8 @@ return new class extends Migration
             $table->string('districts')->nullable();
             $table->string('villages')->nullable();
             $table->integer('balance')->default(0);
+            $table->text('banner');
+            $table->text('profile_picture');
             $table->timestamps();
             $table->softDeletes();
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');

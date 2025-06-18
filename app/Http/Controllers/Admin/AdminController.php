@@ -87,7 +87,7 @@ class AdminController extends Controller
         // $role = 'admin';
 
         if (!$role) {
-            Alert::error('Error', 'Role Admin Branch tidak ditemukan.');
+            Alert::error('Error', 'Role Admin Panel tidak ditemukan.');
             return back();
         }
 
@@ -97,7 +97,6 @@ class AdminController extends Controller
             'phone' => $input['phone'],
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
-            'old_password' => $input['password'],
         ]);
 
         if ($result) {
@@ -148,7 +147,6 @@ class AdminController extends Controller
             'name' => $input['name'],
             'phone' => $input['phone'],
             'email' => $input['email'],
-            'old_password' => $input['password'],
         ]);
 
         if ($request->password) {

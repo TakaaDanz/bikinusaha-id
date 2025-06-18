@@ -74,7 +74,7 @@ class ProductController extends Controller
             'price' => 'required|numeric',
             'stock' => 'required|numeric',
             'unit' => 'required', 
-            'image' => 'required|mimes:jpeg,png,jpg|max:5048', 
+            'image' => 'required|mimes:jpeg,png,jpg|max:5048',
         ]);
 
         $input = $request->all();
@@ -140,7 +140,7 @@ class ProductController extends Controller
             'price' => 'required|numeric',
             'stock' => 'required|numeric',
             'unit' => 'required', 
-            'image' => 'nullable|mimes:jpeg,png,jpg|max:5048', // Gambar opsional
+            'image' => 'nullable|mimes:jpeg,png,jpg|max:5048',
         ]);
     
         $input = $request->all();

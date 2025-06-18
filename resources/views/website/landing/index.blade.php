@@ -528,39 +528,35 @@
           </div>
         </div>
         
-        <div class="col-12">
-          <div class="row">
-            <div class="col-md-12 col-md-6 col-lg-3 col-xl-3">
-              @foreach ($products as $product)
-                <a href="#" class="product-card" style="display: block; text-decoration: none; color: inherit;">
-                  <button style="border: none; background: none; padding: 0; width: 100%; text-align: left; cursor: pointer;">
-                    <div class="product-image mb-2">
-                      <img src={{ asset($product->image) }} alt="Beras Kepala Super" />
-                    </div>
-                    <div class="product-body w-100 h-100">
-                      <h5 class="text-black fs-5 text-center mb-2" style="font-weight: 800">{{ $product->name }}</h5>
-                      <div class="d-flex justify-content-between align-items-center mx-auto px-3 mb-3" style="max-width: 500px;">
-                        <div class="">
-                          <p class="text-black fw-normal mb-0">Harga mulai:</p>
-                          <h5 class="fw-bold text-black">Rp {{ number_format($product->price, 0, ',', '.') }}</h5>
-                        </div>
-                        <div class="label d-flex justify-content-center align-items-center text-center">
-                          <p class="fw-bold text-black fs-6 mb-0">
-                            /{{ $product->stock }} {{ $product->unit }}
-                          </p>
-                        </div>
+        <div class="col-sm-12 col-md-6 col-lg-3 col-xl-3">
+            @foreach ($products as $product)
+              <a href="#" class="product-card mb-5" style="display: block; text-decoration: none; color: inherit;">
+                <button style="border: none; background: none; padding: 0; width: 100%; text-align: left; cursor: pointer;">
+                  <div class="product-image mb-2">
+                    <img src={{ asset($product->image) }} alt="Beras Kepala Super" />
+                  </div>
+                  <div class="product-body w-100 h-100">
+                    <h5 class="text-black fs-5 text-center mb-2" style="font-weight: 800">{{ $product->name }}</h5>
+                    <div class="d-flex justify-content-between align-items-center mx-auto px-3 mb-3" style="max-width: 500px;">
+                      <div class="">
+                        <p class="text-black fw-normal mb-0">Harga mulai:</p>
+                        <h5 class="fw-bold text-black">Rp {{ number_format($product->price, 0, ',', '.') }}</h5>
                       </div>
-                      <div class="w-100 d-flex justify-content-center align-items-center gap-2 rounded p-2" style="background: #f4f4f4;">
-                        <img src="img/market.png" alt="Market Icon" style="width: 24px; height: 24px;" />
-                        <span class="text-black fw-medium fs-6 mb-0">Agen Cibungbulang</span>
+                      <div class="label d-flex justify-content-center align-items-center text-center">
+                        <p class="fw-bold text-black fs-6 mb-0">
+                          /{{ $product->stock }} {{ $product->unit }}
+                        </p>
                       </div>
                     </div>
-                  </button>
-                </a>
-              @endforeach
-          </div>
+                    <div class="w-100 d-flex justify-content-center align-items-center gap-2 rounded p-2" style="background: #f4f4f4;">
+                      <img src="img/market.png" alt="Market Icon" style="width: 24px; height: 24px;" />
+                      <span class="text-black fw-medium fs-6 mb-0">Agen Cibungbulang</span>
+                    </div>
+                  </div>
+                </button>
+              </a>
+            @endforeach
         </div>
-      </div>
     </div>
   </section>
 
