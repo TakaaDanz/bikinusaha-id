@@ -1005,7 +1005,7 @@
                       clickable: true,
                   },
                   breakpoints: {
-                      395: {
+                      375: {
                           slidesPerView: 1,
                           spaceBetween: 15
                       },

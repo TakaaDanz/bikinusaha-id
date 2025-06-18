@@ -1751,7 +1751,7 @@ footer {
   .card {
     width: 100%;
     max-width: 100%;
-    height: 100%;
+    height: 275.5px;
     border-radius: 12px;
   }
 
@@ -1763,13 +1763,12 @@ footer {
   }
 
   .card .content {
-    padding: 5%;
     width: 100%;
     height: auto;
   }
 
   .store-icon {
-    margin-bottom: 0%;
+    margin-bottom: 3%;
   }
 
   .card .badge {
@@ -1858,6 +1857,10 @@ footer {
     background-position: center;
   }
 
+  .product-merchant {
+    width: 88%;
+  }
+
   .cta-regis {
     grid-template-columns: 1fr;
     display: grid;
@@ -1886,7 +1889,7 @@ footer {
   }
 
   .product-desc {
-    font-size: 11px;
+    font-size: 10px;
     /* margin-bottom: 10px; */
   }
 
@@ -1917,6 +1920,9 @@ footer {
     display: contents;
   }
 
+  .card-img{
+    height: 152px;
+  }
   .business1 {
     justify-content: center;
     margin: 0 auto;
@@ -1974,7 +1980,7 @@ footer {
     width: 100%;
     max-width: 300px;
     /* Maksimum lebar */
-    height: auto;
+    height: 90%;
     /* Tinggi menyesuaikan konten */
     aspect-ratio: 1/1.5;
     /* Jika perlu rasio tetap */
@@ -2213,6 +2219,19 @@ footer {
         width: 230px;
     }
 
+      .look{
+    height: 42px;
+    width: 140px;
+  }
+
+  .look a{
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
 }
 
 @media (min-width: 497px) and (max-width: 767px) {
@@ -2433,8 +2452,7 @@ footer {
 
   .stock {
     font-size: 0.7rem;
-    margin: 8%;
-    margin-top: 7px;
+    margin-top: 9px;
   }
 
   .product-seller {
@@ -2456,7 +2474,7 @@ footer {
   .product-card {
     width: 100%;
     /* max-width: 300px; */
-    height: auto;
+    height: 88%;
     /* Tinggi menyesuaikan konten */
     aspect-ratio: 1/1.5;
     /* Jika perlu rasio tetap */
@@ -2510,7 +2528,7 @@ footer {
   }
 
   .product-desc {
-    font-size: 0.8rem;
+    font-size: 12px;
     /* margin-bottom: 10%; */
   }
 
@@ -2667,10 +2685,17 @@ footer {
   .card {
     width: 153.67px;
     max-width: 100%;
-    height: 212px;
+    height: 260px;
     margin-bottom: 16px;
     border-radius: 12px;
   }
+
+  
+
+.product-merchant {
+    width: 89%;
+    height: 36px;
+}
 
   .card-img {
     height: 145px;
@@ -2696,8 +2721,21 @@ footer {
     border-radius: 15px;
   }
 
+    .look{
+    height: 42px;
+    width: 140px;
+  }
+
+  .look a{
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
   .card p {
-    font-size: 9px;
+    font-size: 8px;
   }
 
   .store-icon h3 {
@@ -2808,7 +2846,7 @@ footer {
   }
 
   .product-desc {
-    font-size: 12px;
+    font-size: 10px;
     /* margin-bottom: 12px; */
 
   }
@@ -3191,9 +3229,14 @@ footer {
   .card {
     width: 153.67px;
     max-width: 100%;
-    height: 212px;
+    height: 258px;
     margin-bottom: 16px;
     border-radius: 12px;
+  }
+
+  .product-merchant {
+    width: 90%;
+    height: 34px;
   }
 
   .card-img {
@@ -3208,6 +3251,19 @@ footer {
     margin-left: 10px;
     width: 100%;
     height: auto;
+  }
+
+    .look{
+    height: 42px;
+    width: 140px;
+  }
+
+  .look a{
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
   }
 
   .card .badge {
@@ -3329,7 +3385,7 @@ footer {
   }
 
   .product-desc {
-    font-size: 10px;
+    font-size: 9px;
     /* margin-bottom: 12px; */
 
   }
@@ -3491,13 +3547,28 @@ footer {
   /* Sesudah */
   .product-card {
     width: 100%;
-   height: 250px;
+    height: 260px;
     /* Tinggi menyesuaikan konten */
     aspect-ratio: 1/1.5;
     /* Jika perlu rasio tetap */
     margin: 0 auto;
     /* Pusatkan jika perlu */
   }
+
+  .look{
+    height: 42px;
+    width: 140px;
+  }
+
+  .look a{
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+
 
   .productSwiper {
     padding: 0px 10px 10px 10px;
@@ -3712,10 +3783,17 @@ footer {
   .card {
     width: 153.67px;
     max-width: 100%;
-    height: 212px;
+    height: 262px;
     margin-bottom: 16px;
     border-radius: 12px;
   }
+
+  
+
+.product-merchant {
+    width: 90%;
+    height: 35px;
+}
 
   .card-img {
     height: 145px;
@@ -3742,7 +3820,7 @@ footer {
   }
 
   .card p {
-    font-size: 9px;
+    font-size: 8px;
   }
 
   .store-icon h3 {
@@ -3750,7 +3828,7 @@ footer {
   }
 
   .store-icon {
-    margin-bottom: 0%;
+    margin-bottom: 3%;
   }
 
   .store-icon img {
