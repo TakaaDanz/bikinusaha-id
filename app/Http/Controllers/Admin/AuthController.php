@@ -180,4 +180,33 @@ class AuthController extends Controller
         broadcast(new MessageSent($message));
         return response()->json(['status' => 'Message Sent!']);
     }
+
+    public function verificationForm()
+    {
+        return view($this->view . 'verification');
+    }
+
+
+    
+public function resetPasswordForm()
+{
+    return view($this->view . 'reset-password');
+}
+
+    public function submitVerification(Request $request)
+    {
+        $request->validate([
+            'code' => 'required|string|max:6',
+        ]);
+
+        // Contoh logika validasi kode (bisa dari session / kolom 'verification_code' di database)
+        if ($request->code === session('verification_code')) {
+            // Misalnya tandai sebagai verified atau redirect
+            Alert::success('Berhasil', 'Verifikasi berhasil.')->persistent(true, false);
+            return redirect()->route('dashboard.index');
+        } else {
+            Alert::error('Gagal', 'Kode verifikasi salah.')->persistent(true, false);
+            return back()->withInput();
+        }
+    }
 }

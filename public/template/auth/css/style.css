@@ -14,6 +14,13 @@ body {
 
 .app-text-dark {
   color: #121f3e;
+  margin-top: 246px;
+  text-align: center;
+}
+
+
+.app-text1-dark {
+  color: #121f3e;
 }
 
 .form-container {
@@ -125,6 +132,29 @@ body {
   font-size: 14px;
 }
 
+.login-container,
+.login-container .row,
+.login-container .col-md-5,
+.login-container .col-md-7 {
+  height: 120vh;
+}
+
+.form-container {
+  position: relative;
+}
+
+.form-bottom {
+  display: flex;
+
+}
+
+
+
+.login-container .col-md-5 {
+  overflow-y: auto;
+}
+
+  
 .btn-create-cs {
   background: linear-gradient(90deg, #FFD85C 0%, #E3AE02 100%);
   color: #fff;
@@ -142,7 +172,7 @@ body {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      padding: 0%;
       border: 2px solid #ddd;
       border-radius: 10px;
       cursor: pointer;

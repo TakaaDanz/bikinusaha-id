@@ -36,11 +36,14 @@ Route::prefix('dashboard')->name('dashboard.')->controller(AuthController::class
     Route::get('/logout', 'logout')->name('authentications.logout');
     Route::get('/forgot-password', 'forgotPassword')->name('authentications.forgot-password');
     Route::get('/test-event', 'testEvent')->name('authentications.test-event');
+    Route::get('/verification', 'verificationForm')->name('authentications.verification.form');
+     Route::get('reset-password', [AuthController::class, 'resetPasswordForm'])->name('reset-password.form');
+    Route::post('/forgot-password/request', [AuthController::class, 'sendVerificationCode'])->name('dashboard.authentications.forgot-password.request');
 });
 
 Route::prefix('dashboard')->name('dashboard.')->controller(AdminController::class)->group(function () {
     Route::middleware(['auth'])->group(function () {
-        Route::get('/', [DashboardController::class,'index'])->name('index');
+        Route::get('/', [DashboardController::class, 'index'])->name('index');
 
         // Role
         Route::prefix('roles')->controller(RoleController::class)->group(function () {
