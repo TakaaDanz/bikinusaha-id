@@ -14,7 +14,7 @@
                 class="menu-item here show menu-lg-down-accordion me-lg-1">
                 <span class="menu-link py-3">
                     <span class="menu-title">Welcome, {{ auth()->user() ? auth()->user()->role->name : '' }} of
-                        "{{ auth()->user() ? auth()->user()->name : 'Admin Piper' }}"</span>
+                        "{{ auth()->user() ? auth()->user()->name : 'Admin Panel' }}"</span>
                 </span>
                 {{-- <div class="menu-sub menu-sub-lg-down-accordion menu-sub-lg-dropdown menu-rounded-0 py-lg-4 w-lg-225px">
                     <div class="menu-item">
@@ -3561,7 +3561,7 @@
     <!--begin::Chat-->
     <div class="d-flex align-items-center ms-1 ms-lg-3">
         <!--begin::Menu wrapper-->
-        <div class="btn btn-icon btn-icon-muted btn-active-light btn-active-color-primary w-30px h-30px w-md-40px h-md-40px position-relative"
+        <div class="btn btn-icon btn-icon-muted btn-active-color-primary w-30px h-30px w-md-40px h-md-40px position-relative"
             id="kt_drawer_chat_toggle">
             <!--begin::Svg Icon | path: icons/duotune/communication/com012.svg')}}-->
             <span class="svg-icon svg-icon-1">
@@ -3749,7 +3749,7 @@
         <!--begin::Menu wrapper-->
         <div class="cursor-pointer symbol symbol-30px symbol-md-40px" data-kt-menu-trigger="click"
             data-kt-menu-attach="parent" data-kt-menu-placement="bottom-end">
-            <img src="{{ asset('img/logo-login.png') }}" alt="user" />
+            <img src="{{ asset('assets/logo.png') }}" alt="user" />
         </div>
         <!--begin::User account menu-->
         <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-800 menu-state-bg menu-state-primary fw-bold py-4 fs-6 w-275px"
@@ -3760,7 +3760,7 @@
                 <div class="menu-content d-flex align-items-center px-3">
                     <!--begin::Avatar-->
                     <div class="symbol symbol-50px me-5">
-                        <img alt="Logo" src="{{ asset('img/logo-login.png') }}">
+                        <img alt="Logo" src="{{ asset('assets/logo.png') }}">
                     </div>
                     <!--end::Avatar-->
                     <!--begin::Username-->
@@ -3781,9 +3781,23 @@
             <!--end::Menu separator-->
             <!--begin::Menu item-->
             <div class="menu-item px-5">
-                <a href="{{ url('/dashboard/admins/detail/' . auth()->user()->id) }}" class="menu-link px-5">My
-                    Profile</a>
+                @php
+                    $user = auth()->user();
+                @endphp
+
+                @if ($user->hasRole('admin_panel'))
+                    <a href="{{ route('dashboard.admins.show', $user->id) }}" class="text-black menu-link px-5">
+                        My Profile
+                    </a>
+                @elseif ($user->hasRole('distributor'))
+                    <a href="{{ route('dashboard.distributors.show', $user->id) }}" class="text-black menu-link px-5">
+                        My Profile
+                    </a>
+                @else
+                    <span class="text-gray-400 px-5">Unknown Role</span>
+                @endif
             </div>
+
             <!--end::Menu item-->
             <!--begin::Menu item-->
             {{-- <div class="menu-item px-5">
@@ -3910,7 +3924,7 @@
             <!--begin::Menu item-->
             <div class="menu-item px-5">
                 {{-- <a href="../../demo1/dist/authentication/flows/basic/sign-in.html" class="menu-link px-5">Sign Out</a> --}}
-                <a href="{{ route('dashboard.authentications.logout') }}" class="menu-link px-5">Sign Out</a>
+                <a href="{{ route('dashboard.authentications.logout') }}" class="text-black menu-link px-5">Sign Out</a>
             </div>
             <!--end::Menu item-->
             <!--begin::Menu separator-->

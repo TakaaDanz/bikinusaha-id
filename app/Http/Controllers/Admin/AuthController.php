@@ -86,25 +86,31 @@ class AuthController extends Controller
 
         if ($validator->fails()) {
             $errors = $validator->errors();
-            alert()->error('Validation Error', $errors->first())->persistent(true, false);
+            Alert::error('Validation Error', $errors->first())->persistent(true, false);
             return back();
         }
 
         $credentials = $request->only('email', 'password');
         if (Auth::attempt($credentials)) {
             $user = User::where('email', $request->email)->first();
-            $roleName = $user->role->name;
+
+            // Periksa apakah pengguna belum memiliki role
+            if ($user->roles->isEmpty()) {
+                // Tetapkan role default 'distributor' jika tidak ada role
+                $user->assignRole('distributor');
+            }
+
+            $roleName = $user->role->name ?? $user->roles->first()->name; // Ambil nama role dari relasi role atau 
             if ($roleName === 'distributor' || $roleName === 'admin_panel') {
                 return redirect()->route('dashboard.index');
             } else {
-                alert()->error('Access Denied', 'You do not have permission to access this page.')->persistent(true, false);
+                Alert::error('Access Denied', 'You do not have permission to access this page.')->persistent(true, false);
                 Auth::logout();
                 return back();
             }
         }
 
-        $errors = $validator->errors();
-        alert()->error('Validation Error', 'The email address does not exist in our records.')->persistent(true, false);
+        Alert::error('Validation Error', 'The email address or password is incorrect.')->persistent(true, false);
         return back();
     }
 

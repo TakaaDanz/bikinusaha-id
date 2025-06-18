@@ -146,5 +146,5 @@
 </div>
 <div class="card-footer d-flex justify-content-between">
     <a href="{{ route($route . 'index') }}" class="btn btn-secondary">Kembali</a>
-    <button class="btn btn-primary mr-1" type="submit" >Simpan</button>
+    <button class="btn mr-1" type="submit" style="background: #FFD85C">Simpan</button>
 </div>

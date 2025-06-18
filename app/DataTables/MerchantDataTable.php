@@ -74,6 +74,8 @@ class MerchantDataTable extends DataTable
             Column::make('province'),
             Column::make('city'),
             Column::make('balance'),
+            Column::make('banner'),
+            Column::make('profile_picture'),
             Column::make('created_at'),
             Column::make('updated_at'),
         ];

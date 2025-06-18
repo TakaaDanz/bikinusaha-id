@@ -22,6 +22,8 @@ class Merchant extends Model
         'province',
         'city',
         'balance',
+        'banner',
+        'profile_picture'
     ];
 
 

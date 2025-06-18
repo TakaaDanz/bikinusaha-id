@@ -24,6 +24,8 @@ class MerchantSeeder extends Seeder
                 'province' => 'Jawa Timur',
                 'city' => 'Surabaya',
                 'balance' => 250000,
+                'banner' => 'assets/banner.png',
+                'profile_picture' => 'assets/logo.png',
             ],
             [
                 'user_id' => null,
@@ -35,6 +37,8 @@ class MerchantSeeder extends Seeder
                 'province' => 'Jawa Barat',
                 'city' => 'Bandung',
                 'balance' => 500000,
+                'banner' => 'assets/banner.png',
+                'profile_picture' => 'assets/logo.png',
             ],
         ];
 

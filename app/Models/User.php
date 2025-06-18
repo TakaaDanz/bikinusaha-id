@@ -70,6 +70,16 @@ class User extends Authenticatable implements JWTSubject, MustVerifyEmailContrac
         return $this->belongsTo(Role::class, 'role_id');
     }
 
+    // public function merchant()
+    // {
+    //     return $this->hasMany(Merchant::class, 'user_id');
+    // }
+
+    public function merchant()
+    {
+        return $this->hasOne(Merchant::class, 'user_id'); // Changed from hasMany to hasOne
+    }
+
     /**
      * Get the identifier that will be stored in the JWT.
      *

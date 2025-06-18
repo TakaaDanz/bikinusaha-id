@@ -96,7 +96,6 @@ class UMKMController extends Controller
             'phone' => $input['phone'],
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
-            'old_password' => $input['password'],
         ]);
 
         if ($result) {
@@ -147,7 +146,6 @@ class UMKMController extends Controller
             'name' => $input['name'],
             'phone' => $input['phone'],
             'email' => $input['email'],
-            'old_password' => $input['password'],
         ]);
 
         if ($request->password) {
