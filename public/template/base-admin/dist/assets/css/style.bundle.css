@@ -33141,9 +33141,9 @@ a:hover {
   color: #7e8299;
 }
 .btn.btn-primary {
-  color: #fff;
-  border-color: #FFF;
-  background-color: #FFF;
+  color: #000;
+  border-color: #ffd85c;
+  background-color: #ffd85c;
 }
 .btn.btn-primary i {
   color: #fff;
@@ -33166,9 +33166,9 @@ a:hover {
 .btn.btn-primary:focus:not(.btn-active),
 .btn.btn-primary:hover:not(.btn-active),
 .show > .btn.btn-primary {
-  color: #fff;
-  border-color: #0a1b3a;
-  background-color: #0a1b3a !important;
+  color: #000;
+  border-color: #FFCB23;
+   background-color: #FFCB23 !important;
 }
 .btn-check:active + .btn.btn-primary i,
 .btn-check:checked + .btn.btn-primary i,
@@ -33461,7 +33461,7 @@ a:hover {
 .btn.btn-active-light-primary:hover:not(.btn-active),
 .show > .btn.btn-active-light-primary {
   color: #FFF;
-  border-color: #f1faff;
+  border-color: #e1cd14;
   background-color: #e1cd14 !important;
 }
 .btn-check:active + .btn.btn-active-light-primary i,

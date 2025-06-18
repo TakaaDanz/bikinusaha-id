@@ -66,6 +66,7 @@ body {
   background-color: #222;
 }
 
+
 /* ===== HERO SECTION ===== */
 .hero-section {
   position: relative;
@@ -370,15 +371,26 @@ body {
 }
 
 .card-img {
+    width: 100%;
+    height: auto; /* Biarkan tinggi mengikuti rasio lebar */
+    aspect-ratio: 16 / 9; /* Atur rasio aspek gambar, bisa disesuaikan */
+    border-radius: 20px;
+    object-fit: cover;
+    padding: 5px;
+    max-height: 300px; /* Opsional: batas tinggi maksimum */
+}
+
+/* 
+.card-img {
   padding: 5px;
   width: 100%;
   height: 200px;
   border-radius: 18px;
   object-fit: cover;
-}
+} */
 
 .card .badge {
-  gap: 5px;
+  gap: 10px;
   width: 107px;
   height: 30px;
   position: absolute;
@@ -386,7 +398,6 @@ body {
   left: 20px;
   display: flex;
   align-items: center;
-  justify-content: center;
   background-color: #fff;
   color: #000;
   font-size: 12px;
@@ -397,15 +408,16 @@ body {
 }
 
 .card .content {
-  padding: 15px;
-  width: 121px;
+  padding: 5px 15px 10px 15px;
+  width: 100%;
   height: 72px;
   margin-top: -15px;
 }
 
 .store {
-  width: 121px;
+  width: 100%;
   height: 72px;
+  font-size: 12px;
 }
 
 .store-icon img {
@@ -414,11 +426,11 @@ body {
 }
 
 .store-icon {
-  width: 196px;
+  /* width: 196px; */
   height: 21px;
   gap: 10px;
   display: flex;
-  margin-bottom: 9px;
+  margin-bottom: 13px;
 }
 
 .store-icon h3 {
@@ -428,7 +440,7 @@ body {
 }
 
 .card p {
-  font-size: 14px;
+  /* font-size: 14px; */
   font-weight: 400;
   color: #000;
   margin-bottom: 0;
@@ -452,7 +464,7 @@ body {
   justify-content: space-between;
   display: flex;
   margin-top: 89px;
-  margin-left: 90px;
+  margin-left: 20px;
   margin-bottom: 20px;
 }
 
@@ -540,8 +552,8 @@ body {
 }
 
 .product-body {
-  margin: 10px auto;
-  padding: 10px;
+      margin: -12px auto;
+    padding: 25px;
 }
 
 .product-desc {
@@ -550,6 +562,16 @@ body {
   font-weight: 800;
   color: #000;
   /* margin-bottom: 20px; */
+}
+
+.text-location{
+   font-family: "Montserrat", sans-serif;
+   font-weight: 400;
+}
+
+.text-user{
+     font-family: "Montserrat", sans-serif;
+   font-weight: 500;
 }
 
 .price-product {
@@ -586,7 +608,7 @@ body {
 .stock {
   font-size: 12px;
   font-weight: 700;
-  margin: 9px;
+  margin-top: 9px;
   text-align: center;
   font-family: "Montserrat", sans-serif;
 }
@@ -597,9 +619,37 @@ body {
   background-color: #f4f4f4;
   border-radius: 6px;
   display: flex;
+  justify-content: center;
+  align-items: center;
   padding: 12px;
   gap: 6px;
   text-align: center;
+}
+
+.product-merchant {
+  width: 100%;
+  height: 40px;
+  background-color: #000000;
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  gap: 6px;
+  text-align: center;
+}
+
+.product-merchant p {
+  font-size: 13px;
+  font-weight: 500;
+  
+  color: #ffffff;
+  margin-bottom: 0%;
+  font-family: "Montserrat", sans-serif;
+}
+
+.location p{
+  width: 130%;
 }
 
 .product-seller p {
@@ -1058,8 +1108,8 @@ footer {
   width: 34px;
   height: 17px;
   border-radius: 22px;
-  background: radial-gradient(circle, #ffd343, #ffd343);
-  box-shadow: 3px 3px 20px rgba(255, 219, 92, 0.71);
+  background: radial-gradient(circle, #ffd343, #ffd000);
+  box-shadow: 3px 3px 20px rgba(255, 255, 255, 0.71);
 
   transform: scale(1.1);
   transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -1377,7 +1427,7 @@ footer {
   .card {
     width: 100%;
     max-width: 100%;
-    height: 100%;
+    height: 290px;
     border-radius: 12px;
   }
 
@@ -1395,7 +1445,7 @@ footer {
   }
 
   .store-icon {
-    margin-bottom: 0%;
+    margin-bottom: 5%;
   }
 
   .card .badge {
@@ -1531,7 +1581,7 @@ footer {
   }
 
   .product-desc {
-    font-size: 13px;
+    font-size: 12px;
 
   }
 
@@ -2979,7 +3029,8 @@ footer {
   }
 
   .product-body {
-    margin: -6%;
+    margin: -13px auto;
+        padding: 16px;
   }
 
   .product-seller img {

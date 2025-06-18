@@ -17,7 +17,6 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             PermissionSeeder::class,
             MerchantSeeder::class,
-            ProductSeeder::class,
-        ]);
+        ]); 
     }
 }
