@@ -60,10 +60,21 @@ body {
   font-weight: 600;
   text-decoration: none;
   transition: background 0.3s ease;
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-login:focus,
+.btn-login:active {
+  background-color: #000 !important;
+  color: #fff !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 .btn-login:hover {
   background-color: #222;
+  color: #fff;
 }
 
 
@@ -576,7 +587,7 @@ body {
 
 .price-product {
   display: flex;
-  width: 199px;
+  width: 210px;
   height: 38px;
   gap: 28px;
   margin-bottom: 20px;
