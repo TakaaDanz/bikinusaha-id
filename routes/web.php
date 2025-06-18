@@ -19,3 +19,6 @@ use Illuminate\Http\Request;
 Route::prefix('/')->controller(LandingPageController::class)->group(function () {
     Route::get('/', 'index');
 });
+
+// routes/web.php
+Route::get('/dashboard/login', [LandingPageController::class, 'loginPage']);

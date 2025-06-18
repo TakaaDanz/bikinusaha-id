@@ -16,6 +16,8 @@ use RealRashid\SweetAlert\Facades\Alert;
 use App\Models\User;
 use App\Models\Partner;
 use App\Models\Product;
+use App\Models\Merchant;
+
 use App\Models\Whatsapp;
 use App\Models\Contact;
 use App\Models\Galery;
@@ -38,7 +40,7 @@ class LandingPageController extends Controller
     public $view_gallery = 'website.gallery.';
 
     public $route = 'website.landings.';
-    
+
     public $title = 'Beranda';
     public $title_about = 'Tentang Kami';
     public $title_service = 'Produk & Layanan';
@@ -49,7 +51,8 @@ class LandingPageController extends Controller
 
     use Media;
 
-    function formatWhatsappCTA($number) {
+    function formatWhatsappCTA($number)
+    {
         $number = preg_replace('/\D/', '', $number);
         if (substr($number, 0, 1) === '0') {
             $number = '62' . substr($number, 1);
@@ -58,12 +61,13 @@ class LandingPageController extends Controller
         return '62' . ltrim($number, '62');
     }
 
-    function formatWhatsappView($number) {
-        $number = preg_replace('/\D/', '', $number); 
+    function formatWhatsappView($number)
+    {
+        $number = preg_replace('/\D/', '', $number);
         if (substr($number, 0, 1) === '0') {
             $number = '62' . substr($number, 1);
         }
-        $number = '+62 ' . substr($number, 2); 
+        $number = '+62 ' . substr($number, 2);
         return preg_replace('/(\d{3})(\d{4})(\d{4})/', '$1 $2 $3', $number);
     }
 
@@ -71,14 +75,14 @@ class LandingPageController extends Controller
     public function __construct(Request $request)
     {
         View::share('route', $this->route);
-        
+
         View::share('view_landing', $this->view_landing);
         View::share('view_about', $this->view_about);
         View::share('view_service', $this->view_service);
         View::share('view_product', $this->view_product);
         View::share('view_contact', $this->view_contact);
         View::share('view_gallery', $this->view_gallery);
-        
+
         View::share('title', $this->title);
         View::share('title_about', $this->title_about);
         View::share('title_service', $this->title_service);
@@ -89,20 +93,21 @@ class LandingPageController extends Controller
     /**
      * index
      */
+
     public function index()
     {
-        $products = Product::get();
-        return view($this->view_landing. 'index' ,[
-            'products' => $products
-        ]);
+        $products = Product::with('merchant')->latest()->take(8)->get();
+        $sadan = Merchant::with('product', 'user')->latest()->take(8)->get();
+        return view($this->view_landing . 'index', compact('products', 'sadan'));
     }
+
 
     /**
      * about
      */
     public function about()
     {
-        return view($this->view_about. 'index');
+        return view($this->view_about . 'index');
     }
 
     /**
@@ -110,7 +115,7 @@ class LandingPageController extends Controller
      */
     public function service()
     {
-        return view($this->view_service. 'index');
+        return view($this->view_service . 'index');
     }
 
     /**
@@ -118,7 +123,7 @@ class LandingPageController extends Controller
      */
     public function detail(string $id)
     {
-        return view($this->view_product. 'index');
+        return view($this->view_product . 'index');
     }
 
     /**
@@ -126,7 +131,7 @@ class LandingPageController extends Controller
      */
     public function contact()
     {
-        return view($this->view_contact. 'index');
+        return view($this->view_contact . 'index');
     }
 
     /**
@@ -134,6 +139,6 @@ class LandingPageController extends Controller
      */
     public function gallery()
     {
-        return view($this->view_gallery. 'index');
+        return view($this->view_gallery . 'index');
     }
 }
