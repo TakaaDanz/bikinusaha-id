@@ -510,368 +510,56 @@
   </section>
 
   <!-- Produk Termurah Laris -->
-  <section class="my-5">
-    <div class="container">
-      <div class="row">
-        <div class="col-12 mb-5">
-          <div class="d-flex justify-content-between align-items-center">
-            <h2 class="title2">Produk Termurah Laris</h2>
-            <div class="search">
-              <div class="data">
-                <input type="text" id="basic-input" class="form-input" placeholder="Cari produk ..." />
-                <img src="img/search.png" alt="Cari" id="search-button" style="cursor: pointer;" />
-              </div>
-              <button onclick="toggleFilter()" class="filter-btn">
-                <img src="img/filter.png" alt="">
-              </button>
-            </div>
-          </div>
-        </div>
-        
-        <div class="col-12">
-          <div class="row">
-            <div class="col-md-12 col-md-6 col-lg-3 col-xl-3">
-              @foreach ($products as $product)
-                <a href="#" class="product-card" style="display: block; text-decoration: none; color: inherit;">
-                  <button style="border: none; background: none; padding: 0; width: 100%; text-align: left; cursor: pointer;">
-                    <div class="product-image mb-2">
-                      <img src={{ asset($product->image) }} alt="Beras Kepala Super" />
-                    </div>
-                    <div class="product-body w-100 h-100">
-                      <h5 class="text-black fs-5 text-center mb-2" style="font-weight: 800">{{ $product->name }}</h5>
-                      <div class="d-flex justify-content-between align-items-center mx-auto px-3 mb-3" style="max-width: 500px;">
-                        <div class="">
-                          <p class="text-black fw-normal mb-0">Harga mulai:</p>
-                          <h5 class="fw-bold text-black">Rp {{ number_format($product->price, 0, ',', '.') }}</h5>
-                        </div>
-                        <div class="label d-flex justify-content-center align-items-center text-center">
-                          <p class="fw-bold text-black fs-6 mb-0">
-                            /{{ $product->stock }} {{ $product->unit }}
-                          </p>
-                        </div>
-                      </div>
-                      <div class="w-100 d-flex justify-content-center align-items-center gap-2 rounded p-2" style="background: #f4f4f4;">
-                        <img src="img/market.png" alt="Market Icon" style="width: 24px; height: 24px;" />
-                        <span class="text-black fw-medium fs-6 mb-0">Agen Cibungbulang</span>
-                      </div>
-                    </div>
-                  </button>
-                </a>
-              @endforeach
-          </div>
-        </div>
+ <section class="container my-5">
+  <div class="subjudul">
+    <h2 class="title2">Produk Termurah Laris</h2>
+
+    <div class="search">
+      <div class="data">
+        <input type="text" id="basic-input" class="form-input" placeholder="Cari produk ..." />
+        <img src="img/search.png" alt="Cari" id="search-button" style="cursor: pointer;" />
       </div>
+      <button onclick="toggleFilter()" class="filter-btn">
+        <img src="img/filter.png" alt="">
+      </button> 
     </div>
-  </section>
+  </div>
 
-  {{-- <section class="container my-5">
-    <div class="subjudul">
-      <h2 class="title2">Produk Termurah Laris</h2>
-
-      <div class="search">
-        <div class="data">
-          <input type="text" id="basic-input" class="form-input" placeholder="Cari produk ..." />
-          <img src="img/search.png" alt="Cari" id="search-button" style="cursor: pointer;" />
+  <div class="products-container">
+    @foreach($products as $product)
+      <a href="#" class="product-card" style="display: block; text-decoration: none; color: inherit;">
+        <div style="border: none; background: none; padding: 0; width: 100%; text-align: left; cursor: pointer;">
+          <div class="product-image">
+            <img src="{{ $product->image ? $product->image : 'https://source.unsplash.com/600x400/?product' }}" alt="{{ $product->name }}" />
+          </div>
+          <div class="product-body">
+            <p class="product-desc">{{ $product->name }}</p>
+            <div class="price-product">
+              <div class="total">
+                <p class="product-price-label">Harga mulai:</p>
+                <p class="product-price">Rp {{ number_format($product->price, 0, ',', '.') }}</p>
+              </div>
+              <div class="label">
+                <p class="stock">{{ $product->stock_label ?? '/12 Karung' }}</p>
+              </div>
+            </div>
+            <div class="product-seller">
+              <img src="img/market.png" alt="market" />
+              <p>{{ $product->seller_name ?? 'Agen Cibungbulang' }}</p>
+            </div>
+          </div>
         </div>
-        <button onclick="toggleFilter()" class="filter-btn">
-          <img src="img/filter.png" alt="">
-      </div>
-      </button>
-    </div>
-    <div class="products-container">
-      <a href="#" class="product-card" style="display: block; text-decoration: none; color: inherit;">
-        <button style="border: none; background: none; padding: 0; width: 100%; text-align: left; cursor: pointer;">
-          <div class="product-image">
-            <img src="img/produckBeras.png" alt="Beras Kepala Super" />
-          </div>
-          <div class="product-body">
-            <p class="product-desc">Beras Kepala Super 30kg</p>
-            <div class="price-product">
-              <div class="total">
-                <p class="product-price-label">Harga mulai:</p>
-                <p class="product-price">Rp 95.000</p>
-              </div>
-              <div class="label">
-                <p class="stock">/12 Karung</p>
-              </div>
-            </div>
-            <div class="product-seller">
-              <img src="img/market.png" alt="" />
-              <p>Agen Cibungbulang</p>
-            </div>
-          </div>
-        </button>
       </a>
+    @endforeach
+  </div>
 
-      <a href="#" class="product-card" style="display: block; text-decoration: none; color: inherit;">
-        <button style="border: none; background: none; padding: 0; width: 100%; text-align: left; cursor: pointer;">
-          <div class="product-image">
-            <img src="img/produckSania.png" alt="Beras Kepala Super" />
-          </div>
-          <div class="product-body">
-            <p class="product-desc">Beras Kepala Super 30kg</p>
-            <div class="price-product">
-              <div class="total">
-                <p class="product-price-label">Harga mulai:</p>
-                <p class="product-price">Rp 95.000</p>
-              </div>
-              <div class="label">
-                <p class="stock">/12 Karung</p>
-              </div>
-            </div>
-            <div class="product-seller">
-              <img src="img/market.png" alt="" />
-              <p>Agen Cibungbulang</p>
-            </div>
-          </div>
-        </button>
-      </a>
+  <div class="look-all">
+    <button class="look">
+      <a href="#">Lihat product</a>
+    </button>
+  </div>
+</section>
 
-      <a href="#" class="product-card" style="display: block; text-decoration: none; color: inherit;">
-        <button style="border: none; background: none; padding: 0; width: 100%; text-align: left; cursor: pointer;">
-          <div class="product-image">
-            <img src="img/produckBimoli.png" alt="Beras Kepala Super" />
-          </div>
-          <div class="product-body">
-            <p class="product-desc">Beras Kepala Super 30kg</p>
-            <div class="price-product">
-              <div class="total">
-                <p class="product-price-label">Harga mulai:</p>
-                <p class="product-price">Rp 95.000</p>
-              </div>
-              <div class="label">
-                <p class="stock">/12 Karung</p>
-              </div>
-            </div>
-            <div class="product-seller">
-              <img src="img/market.png" alt="" />
-              <p>Agen Cibungbulang</p>
-            </div>
-          </div>
-        </button>
-      </a>
-
-      <a href="#" class="product-card" style="display: block; text-decoration: none; color: inherit;">
-        <button style="border: none; background: none; padding: 0; width: 100%; text-align: left; cursor: pointer;">
-          <div class="product-image">
-            <img src="img/produckSegitiga.png" alt="Beras Kepala Super" />
-          </div>
-          <div class="product-body">
-            <p class="product-desc">Beras Kepala Super 30kg</p>
-            <div class="price-product">
-              <div class="total">
-                <p class="product-price-label">Harga mulai:</p>
-                <p class="product-price">Rp 95.000</p>
-              </div>
-              <div class="label">
-                <p class="stock">/12 Karung</p>
-              </div>
-            </div>
-            <div class="product-seller">
-              <img src="img/market.png" alt="" />
-              <p>Agen Cibungbulang</p>
-            </div>
-          </div>
-        </button>
-      </a>
-
-      <a href="#" class="product-card" style="display: block; text-decoration: none; color: inherit;">
-        <button style="border: none; background: none; padding: 0; width: 100%; text-align: left; cursor: pointer;">
-          <div class="product-image">
-            <img src="img/produckBeras.png" alt="Beras Kepala Super" />
-          </div>
-          <div class="product-body">
-            <p class="product-desc">Beras Kepala Super 30kg</p>
-            <div class="price-product">
-              <div class="total">
-                <p class="product-price-label">Harga mulai:</p>
-                <p class="product-price">Rp 95.000</p>
-              </div>
-              <div class="label">
-                <p class="stock">/12 Karung</p>
-              </div>
-            </div>
-            <div class="product-seller">
-              <img src="img/market.png" alt="" />
-              <p>Agen Cibungbulang</p>
-            </div>
-          </div>
-        </button>
-      </a>
-
-      <a href="#" class="product-card" style="display: block; text-decoration: none; color: inherit;">
-        <button style="border: none; background: none; padding: 0; width: 100%; text-align: left; cursor: pointer;">
-          <div class="product-image">
-            <img src="img/produckSania.png" alt="Beras Kepala Super" />
-          </div>
-          <div class="product-body">
-            <p class="product-desc">Beras Kepala Super 30kg</p>
-            <div class="price-product">
-              <div class="total">
-                <p class="product-price-label">Harga mulai:</p>
-                <p class="product-price">Rp 95.000</p>
-              </div>
-              <div class="label">
-                <p class="stock">/12 Karung</p>
-              </div>
-            </div>
-            <div class="product-seller">
-              <img src="img/market.png" alt="" />
-              <p>Agen Cibungbulang</p>
-            </div>
-          </div>
-        </button>
-      </a>
-
-      <a href="#" class="product-card" style="display: block; text-decoration: none; color: inherit;">
-        <button style="border: none; background: none; padding: 0; width: 100%; text-align: left; cursor: pointer;">
-          <div class="product-image">
-            <img src="img/produckBimoli.png" alt="Beras Kepala Super" />
-          </div>
-          <div class="product-body">
-            <p class="product-desc">Beras Kepala Super 30kg</p>
-            <div class="price-product">
-              <div class="total">
-                <p class="product-price-label">Harga mulai:</p>
-                <p class="product-price">Rp 95.000</p>
-              </div>
-              <div class="label">
-                <p class="stock">/12 Karung</p>
-              </div>
-            </div>
-            <div class="product-seller">
-              <img src="img/market.png" alt="" />
-              <p>Agen Cibungbulang</p>
-            </div>
-          </div>
-        </button>
-      </a>
-
-      <a href="#" class="product-card" style="display: block; text-decoration: none; color: inherit;">
-        <button style="border: none; background: none; padding: 0; width: 100%; text-align: left; cursor: pointer;">
-          <div class="product-image">
-            <img src="img/produckSegitiga.png" alt="Beras Kepala Super" />
-          </div>
-          <div class="product-body">
-            <p class="product-desc">Beras Kepala Super 30kg</p>
-            <div class="price-product">
-              <div class="total">
-                <p class="product-price-label">Harga mulai:</p>
-                <p class="product-price">Rp 95.000</p>
-              </div>
-              <div class="label">
-                <p class="stock">/12 Karung</p>
-              </div>
-            </div>
-            <div class="product-seller">
-              <img src="img/market.png" alt="" />
-              <p>Agen Cibungbulang</p>
-            </div>
-          </div>
-        </button>
-      </a>
-
-      <a href="#" class="product-card" style="display: block; text-decoration: none; color: inherit;">
-        <button style="border: none; background: none; padding: 0; width: 100%; text-align: left; cursor: pointer;">
-          <div class="product-image">
-            <img src="img/produckBeras.png" alt="Beras Kepala Super" />
-          </div>
-          <div class="product-body">
-            <p class="product-desc">Beras Kepala Super 30kg</p>
-            <div class="price-product">
-              <div class="total">
-                <p class="product-price-label">Harga mulai:</p>
-                <p class="product-price">Rp 95.000</p>
-              </div>
-              <div class="label">
-                <p class="stock">/12 Karung</p>
-              </div>
-            </div>
-            <div class="product-seller">
-              <img src="img/market.png" alt="" />
-              <p>Agen Cibungbulang</p>
-            </div>
-          </div>
-        </button>
-      </a>
-      
-      <a href="#" class="product-card" style="display: block; text-decoration: none; color: inherit;">
-        <button style="border: none; background: none; padding: 0; width: 100%; text-align: left; cursor: pointer;">
-          <div class="product-image">
-            <img src="img/produckSania.png" alt="Beras Kepala Super" />
-          </div>
-          <div class="product-body">
-            <p class="product-desc">Beras Kepala Super 30kg</p>
-            <div class="price-product">
-              <div class="total">
-                <p class="product-price-label">Harga mulai:</p>
-                <p class="product-price">Rp 95.000</p>
-              </div>
-              <div class="label">
-                <p class="stock">/12 Karung</p>
-              </div>
-            </div>
-            <div class="product-seller">
-              <img src="img/market.png" alt="" />
-              <p>Agen Cibungbulang</p>
-            </div>
-          </div>
-        </button>
-      </a>
-
-      <a href="#" class="product-card" style="display: block; text-decoration: none; color: inherit;">
-        <button style="border: none; background: none; padding: 0; width: 100%; text-align: left; cursor: pointer;">
-          <div class="product-image">
-            <img src="img/produckBimoli.png" alt="Beras Kepala Super" />
-          </div>
-          <div class="product-body">
-            <p class="product-desc">Beras Kepala Super 30kg</p>
-            <div class="price-product">
-              <div class="total">
-                <p class="product-price-label">Harga mulai:</p>
-                <p class="product-price">Rp 95.000</p>
-              </div>
-              <div class="label">
-                <p class="stock">/12 Karung</p>
-              </div>
-            </div>
-            <div class="product-seller">
-              <img src="img/market.png" alt="" />
-              <p>Agen Cibungbulang</p>
-            </div>
-          </div>
-        </button>
-      </a>
-
-      <a href="#" class="product-card" style="display: block; text-decoration: none; color: inherit;">
-        <button style="border: none; background: none; padding: 0; width: 100%; text-align: left; cursor: pointer;">
-          <div class="product-image">
-            <img src="img/produckSegitiga.png" alt="Beras Kepala Super" />
-          </div>
-          <div class="product-body">
-            <p class="product-desc">Beras Kepala Super 30kg</p>
-            <div class="price-product">
-              <div class="total">
-                <p class="product-price-label">Harga mulai:</p>
-                <p class="product-price">Rp 95.000</p>
-              </div>
-              <div class="label">
-                <p class="stock">/12 Karung</p>
-              </div>
-            </div>
-            <div class="product-seller">
-              <img src="img/market.png" alt="" />
-              <p>Agen Cibungbulang</p>
-            </div>
-          </div>
-        </button>
-      </a>
-
-
-
-
-    </div>
-  </section> --}}
 
   <!-- Testimonial Dari Konsumen -->
   <section class="container my-5">

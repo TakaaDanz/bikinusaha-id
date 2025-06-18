@@ -89,13 +89,12 @@ class LandingPageController extends Controller
     /**
      * index
      */
-    public function index()
-    {
-        $products = Product::get();
-        return view($this->view_landing. 'index' ,[
-            'products' => $products
-        ]);
-    }
+public function index()
+{
+    $products = Product::latest()->take(8)->get(); // misal ambil 8 produk terbaru
+    return view($this->view_landing . 'index', compact('products'));
+}
+
 
     /**
      * about
@@ -136,4 +135,6 @@ class LandingPageController extends Controller
     {
         return view($this->view_gallery. 'index');
     }
+
+    
 }
