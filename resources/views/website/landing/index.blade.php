@@ -455,7 +455,7 @@
 
         <div class="products-container">
             @foreach ($products as $product)
-                <a href="#" class="product-card"
+                <a href="#" class="product-card mb-5"
                     style="display: block; text-decoration: none; color: inherit;">
                     <div
                         style="border: none; background: none; padding: 0; width: 100%; text-align: left; cursor: pointer;">
