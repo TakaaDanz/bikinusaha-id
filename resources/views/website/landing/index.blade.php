@@ -438,7 +438,7 @@
                                                           </p>
                                                           <p class="text-user mb-2">
                                                               <i class="bi bi-person-circle" style="color:darkgray;"></i>
-                                                            {{ $item->user->name ?? ‘-‘ }}
+                                                           {{ $item->user->name ?? "-" }}
                                                           </p>
                                                       </div>
                                                       <div class="product-merchant">
